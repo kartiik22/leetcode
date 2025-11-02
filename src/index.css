@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  transition: background-color 0.5s ease-in-out;
+}
+
+.dark body {
+  background: linear-gradient(135deg, #000000 0%, #1a1a2e 50%, #0f0f1e 100%);
+}
+
+.light body {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Theme Transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Calendar Heatmap Styles */
+.react-calendar-heatmap text {
+  font-size: 10px;
+}
+
+.dark .react-calendar-heatmap text {
+  fill: #aaa;
+}
+
+.light .react-calendar-heatmap text {
+  fill: #666;
+}
+
+.dark .react-calendar-heatmap .color-empty {
+  fill: #1a1a2e;
+}
+
+.light .react-calendar-heatmap .color-empty {
+  fill: #e9ecef;
+}
+
+.react-calendar-heatmap .color-scale-1 {
+  fill: #9ae6b4;
+}
+
+.react-calendar-heatmap .color-scale-2 {
+  fill: #68d391;
+}
+
+.react-calendar-heatmap .color-scale-3 {
+  fill: #48bb78;
+}
+
+.react-calendar-heatmap .color-scale-4 {
+  fill: #38a169;
+}
+
+.react-calendar-heatmap .color-scale-5 {
+  fill: #2f855a;
+}
+
+.react-calendar-heatmap rect:hover {
+  stroke: #fff;
+  stroke-width: 2px;
+}
+
+/* Scrollbar Styles */
+.dark ::-webkit-scrollbar {
+  width: 10px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4a5568;
+  border-radius: 5px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #718096;
+}
+
+.light ::-webkit-scrollbar {
+  width: 10px;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 5px;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Animation for theme toggle */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rotate {
+  animation: rotate 0.5s ease-in-out;
+}

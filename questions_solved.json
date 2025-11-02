@@ -1,0 +1,1402 @@
+[
+  {
+    "problem_id": 860,
+    "title": "Lemonade Change",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "2 ms",
+    "memory": "55.8 MB",
+    "date": "2025.09.15"
+  },
+  {
+    "problem_id": 455,
+    "title": "Assign Cookies",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "10 ms",
+    "memory": "48.9 MB",
+    "date": "2025.09.13"
+  },
+  {
+    "problem_id": 1614,
+    "title": "Maximum Nesting Depth of the Parentheses",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "41.4 MB",
+    "date": "2025.09.12"
+  },
+  {
+    "problem_id": 1781,
+    "title": "Sum of Beauty of All Substrings",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "56 ms",
+    "memory": "42.7 MB",
+    "date": "2025.09.12"
+  },
+  {
+    "problem_id": 796,
+    "title": "Rotate String",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.3 MB",
+    "date": "2025.08.16"
+  },
+  {
+    "problem_id": 8,
+    "title": "String to Integer (atoi)",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "42.4 MB",
+    "date": "2025.08.18"
+  },
+  {
+    "problem_id": 242,
+    "title": "Valid Anagram",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "12 ms",
+    "memory": "44.6 MB",
+    "date": "2025.08.10"
+  },
+  {
+    "problem_id": 205,
+    "title": "Isomorphic Strings",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "9 ms",
+    "memory": "41.9 MB",
+    "date": "2025.08.10"
+  },
+  {
+    "problem_id": 14,
+    "title": "Longest Common Prefix",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "41.7 MB",
+    "date": "2025.08.10"
+  },
+  {
+    "problem_id": 1903,
+    "title": "Largest Odd Number in String",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "7 ms",
+    "memory": "45.7 MB",
+    "date": "2025.06.10"
+  },
+  {
+    "problem_id": 151,
+    "title": "Reverse Words in a String",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "9 ms",
+    "memory": "42.7 MB",
+    "date": "2025.08.07"
+  },
+  {
+    "problem_id": 1021,
+    "title": "Remove Outermost Parentheses",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "14 ms",
+    "memory": "45.2 MB",
+    "date": "2025.08.06"
+  },
+  {
+    "problem_id": 344,
+    "title": "Reverse String",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "49.4 MB",
+    "date": "2025.07.15"
+  },
+  {
+    "problem_id": 485,
+    "title": "Max Consecutive Ones",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "2 ms",
+    "memory": "50.3 MB",
+    "date": "2025.07.15"
+  },
+  {
+    "problem_id": 875,
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "21 ms",
+    "memory": "44.9 MB",
+    "date": "2025.07.14"
+  },
+  {
+    "problem_id": 1752,
+    "title": "Check if Array Is Sorted and Rotated",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.6 MB",
+    "date": "2025.07.11"
+  },
+  {
+    "problem_id": 33,
+    "title": "Search in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.9 MB",
+    "date": "2024.10.04"
+  },
+  {
+    "problem_id": 81,
+    "title": "Search in Rotated Sorted Array II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "43.6 MB",
+    "date": "2024.10.01"
+  },
+  {
+    "problem_id": 35,
+    "title": "Search Insert Position",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "42.9 MB",
+    "date": "2025.07.08"
+  },
+  {
+    "problem_id": 34,
+    "title": "Find First and Last Position of Element in Sorted Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "45.9 MB",
+    "date": "2025.07.08"
+  },
+  {
+    "problem_id": 540,
+    "title": "Single Element in a Sorted Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "50.1 MB",
+    "date": "2025.07.08"
+  },
+  {
+    "problem_id": 410,
+    "title": "Split Array Largest Sum",
+    "difficulty": "Hard",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.1 MB",
+    "date": "2025.07.08"
+  },
+  {
+    "problem_id": 153,
+    "title": "Find Minimum in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.7 MB",
+    "date": "2024.04.09"
+  },
+  {
+    "problem_id": 69,
+    "title": "Sqrt(x)",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "41.2 MB",
+    "date": "2025.07.08"
+  },
+  {
+    "problem_id": 704,
+    "title": "Binary Search",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "45.7 MB",
+    "date": "2025.07.03"
+  },
+  {
+    "problem_id": 1,
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "15 ms",
+    "memory": "45 MB",
+    "date": "2024.08.27"
+  },
+  {
+    "problem_id": 108,
+    "title": "Convert Sorted Array to Binary Search Tree",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "43.5 MB",
+    "date": "2025.04.23"
+  },
+  {
+    "problem_id": 98,
+    "title": "Validate Binary Search Tree",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "43.2 MB",
+    "date": "2024.08.27"
+  },
+  {
+    "problem_id": 103,
+    "title": "Binary Tree Zigzag Level Order Traversal",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "42.3 MB",
+    "date": "2025.04.14"
+  },
+  {
+    "problem_id": 513,
+    "title": "Find Bottom Left Tree Value",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "4 ms",
+    "memory": "44.5 MB",
+    "date": "2025.04.14"
+  },
+  {
+    "problem_id": 199,
+    "title": "Binary Tree Right Side View",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "42.2 MB",
+    "date": "2025.04.14"
+  },
+  {
+    "problem_id": 21,
+    "title": "Merge Two Sorted Lists",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "2 ms",
+    "memory": "42.8 MB",
+    "date": "2025.03.19"
+  },
+  {
+    "problem_id": 101,
+    "title": "Symmetric Tree",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.5 MB",
+    "date": "2025.03.18"
+  },
+  {
+    "problem_id": 965,
+    "title": "Univalued Binary Tree",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.1 MB",
+    "date": "2025.03.18"
+  },
+  {
+    "problem_id": 226,
+    "title": "Invert Binary Tree",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "40.8 MB",
+    "date": "2025.03.18"
+  },
+  {
+    "problem_id": 100,
+    "title": "Same Tree",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "40.6 MB",
+    "date": "2024.09.24"
+  },
+  {
+    "problem_id": 110,
+    "title": "Balanced Binary Tree",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "44.4 MB",
+    "date": "2025.03.16"
+  },
+  {
+    "problem_id": 94,
+    "title": "Binary Tree Inorder Traversal",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.9 MB",
+    "date": "2024.08.20"
+  },
+  {
+    "problem_id": 234,
+    "title": "Palindrome Linked List",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "4 ms",
+    "memory": "68.6 MB",
+    "date": "2025.01.23"
+  },
+  {
+    "problem_id": 206,
+    "title": "Reverse Linked List",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "42.6 MB",
+    "date": "2024.08.04"
+  },
+  {
+    "problem_id": 141,
+    "title": "Linked List Cycle",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "44.5 MB",
+    "date": "2025.01.22"
+  },
+  {
+    "problem_id": 20,
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "41.4 MB",
+    "date": "2024.03.30"
+  },
+  {
+    "problem_id": 102,
+    "title": "Binary Tree Level Order Traversal",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "44.7 MB",
+    "date": "2024.08.27"
+  },
+  {
+    "problem_id": 75,
+    "title": "Sort Colors",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.5 MB",
+    "date": "2024.03.29"
+  },
+  {
+    "problem_id": 236,
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "7 ms",
+    "memory": "44.3 MB",
+    "date": "2024.10.05"
+  },
+  {
+    "problem_id": 448,
+    "title": "Find All Numbers Disappeared in an Array",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "17 ms",
+    "memory": "55.2 MB",
+    "date": "2024.10.01"
+  },
+  {
+    "problem_id": 3159,
+    "title": "Find Occurrences of an Element in an Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "5 ms",
+    "memory": "64.3 MB",
+    "date": "2024.09.30"
+  },
+  {
+    "problem_id": 951,
+    "title": "Flip Equivalent Binary Trees",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.4 MB",
+    "date": "2024.09.27"
+  },
+  {
+    "problem_id": 1480,
+    "title": "Running Sum of 1d Array",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "42.7 MB",
+    "date": "2024.09.25"
+  },
+  {
+    "problem_id": 96,
+    "title": "Unique Binary Search Trees",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.6 MB",
+    "date": "2024.09.24"
+  },
+  {
+    "problem_id": 109,
+    "title": "Convert Sorted List to Binary Search Tree",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "44.9 MB",
+    "date": "2024.09.24"
+  },
+  {
+    "problem_id": 114,
+    "title": "Flatten Binary Tree to Linked List",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.8 MB",
+    "date": "2024.09.24"
+  },
+  {
+    "problem_id": 202,
+    "title": "Happy Number",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "40.7 MB",
+    "date": "2024.09.24"
+  },
+  {
+    "problem_id": 1143,
+    "title": "Longest Common Subsequence",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "37 ms",
+    "memory": "63.2 MB",
+    "date": "2024.09.23"
+  },
+  {
+    "problem_id": 322,
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "40 ms",
+    "memory": "46.7 MB",
+    "date": "2024.09.23"
+  },
+  {
+    "problem_id": 198,
+    "title": "House Robber",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "40.9 MB",
+    "date": "2024.09.23"
+  },
+  {
+    "problem_id": 442,
+    "title": "Find All Duplicates in an Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "35 ms",
+    "memory": "56.4 MB",
+    "date": "2024.09.22"
+  },
+  {
+    "problem_id": 121,
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "5 ms",
+    "memory": "57.4 MB",
+    "date": "2024.09.21"
+  },
+  {
+    "problem_id": 451,
+    "title": "Sort Characters By Frequency",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "16 ms",
+    "memory": "45.3 MB",
+    "date": "2024.09.20"
+  },
+  {
+    "problem_id": 378,
+    "title": "Kth Smallest Element in a Sorted Matrix",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "21 ms",
+    "memory": "48.1 MB",
+    "date": "2024.09.19"
+  },
+  {
+    "problem_id": 70,
+    "title": "Climbing Stairs",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "40.4 MB",
+    "date": "2024.09.19"
+  },
+  {
+    "problem_id": 509,
+    "title": "Fibonacci Number",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "40.1 MB",
+    "date": "2024.09.18"
+  },
+  {
+    "problem_id": 409,
+    "title": "Longest Palindrome",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "7 ms",
+    "memory": "42.7 MB",
+    "date": "2024.09.18"
+  },
+  {
+    "problem_id": 50,
+    "title": "Pow(x, n)",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "42.5 MB",
+    "date": "2024.09.08"
+  },
+  {
+    "problem_id": 412,
+    "title": "Fizz Buzz",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "45 MB",
+    "date": "2024.09.17"
+  },
+  {
+    "problem_id": 2149,
+    "title": "Rearrange Array Elements by Sign",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "2422 ms",
+    "memory": "78.4 MB",
+    "date": "2024.09.17"
+  },
+  {
+    "problem_id": 922,
+    "title": "Sort Array By Parity II",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "7 ms",
+    "memory": "47.2 MB",
+    "date": "2024.09.17"
+  },
+  {
+    "problem_id": 905,
+    "title": "Sort Array By Parity",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "46.2 MB",
+    "date": "2024.09.17"
+  },
+  {
+    "problem_id": 9,
+    "title": "Palindrome Number",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "36 ms",
+    "memory": "44.5 MB",
+    "date": "2024.09.16"
+  },
+  {
+    "problem_id": 66,
+    "title": "Plus One",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "2 ms",
+    "memory": "41.8 MB",
+    "date": "2024.09.15"
+  },
+  {
+    "problem_id": 136,
+    "title": "Single Number",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "13 ms",
+    "memory": "44.5 MB",
+    "date": "2024.09.15"
+  },
+  {
+    "problem_id": 22,
+    "title": "Generate Parentheses",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "2 ms",
+    "memory": "43.5 MB",
+    "date": "2024.09.15"
+  },
+  {
+    "problem_id": 216,
+    "title": "Combination Sum III",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "40.9 MB",
+    "date": "2024.09.15"
+  },
+  {
+    "problem_id": 40,
+    "title": "Combination Sum II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "4 ms",
+    "memory": "43.5 MB",
+    "date": "2024.09.09"
+  },
+  {
+    "problem_id": 39,
+    "title": "Combination Sum",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "8 ms",
+    "memory": "44.8 MB",
+    "date": "2024.09.15"
+  },
+  {
+    "problem_id": 90,
+    "title": "Subsets II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "43.5 MB",
+    "date": "2024.09.14"
+  },
+  {
+    "problem_id": 47,
+    "title": "Permutations II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "44.7 MB",
+    "date": "2024.09.14"
+  },
+  {
+    "problem_id": 46,
+    "title": "Permutations",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "44.2 MB",
+    "date": "2024.09.14"
+  },
+  {
+    "problem_id": 912,
+    "title": "Sort an Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "18 ms",
+    "memory": "55.5 MB",
+    "date": "2024.09.08"
+  },
+  {
+    "problem_id": 78,
+    "title": "Subsets",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "42.4 MB",
+    "date": "2024.09.09"
+  },
+  {
+    "problem_id": 260,
+    "title": "Single Number III",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "7 ms",
+    "memory": "45.9 MB",
+    "date": "2024.09.08"
+  },
+  {
+    "problem_id": 268,
+    "title": "Missing Number",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "45.7 MB",
+    "date": "2024.09.08"
+  },
+  {
+    "problem_id": 137,
+    "title": "Single Number II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "4 ms",
+    "memory": "44.9 MB",
+    "date": "2024.08.18"
+  },
+  {
+    "problem_id": 1464,
+    "title": "Maximum Product of Two Elements in an Array",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "42.6 MB",
+    "date": "2024.09.08"
+  },
+  {
+    "problem_id": 1985,
+    "title": "Find the Kth Largest Integer in the Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "92 ms",
+    "memory": "55.2 MB",
+    "date": "2024.09.08"
+  },
+  {
+    "problem_id": 670,
+    "title": "Maximum Swap",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "9 ms",
+    "memory": "41.3 MB",
+    "date": "2024.09.07"
+  },
+  {
+    "problem_id": 371,
+    "title": "Sum of Two Integers",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "40.3 MB",
+    "date": "2024.09.07"
+  },
+  {
+    "problem_id": 7,
+    "title": "Reverse Integer",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "41 MB",
+    "date": "2024.09.07"
+  },
+  {
+    "problem_id": 148,
+    "title": "Sort List",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "41 ms",
+    "memory": "55.6 MB",
+    "date": "2024.09.07"
+  },
+  {
+    "problem_id": 29,
+    "title": "Divide Two Integers",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "40.6 MB",
+    "date": "2024.09.07"
+  },
+  {
+    "problem_id": 347,
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "20 ms",
+    "memory": "48.6 MB",
+    "date": "2024.09.06"
+  },
+  {
+    "problem_id": 55,
+    "title": "Jump Game",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "46.1 MB",
+    "date": "2024.09.06"
+  },
+  {
+    "problem_id": 287,
+    "title": "Find the Duplicate Number",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "29 ms",
+    "memory": "61.3 MB",
+    "date": "2024.09.06"
+  },
+  {
+    "problem_id": 239,
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "36 ms",
+    "memory": "59.9 MB",
+    "date": "2024.09.06"
+  },
+  {
+    "problem_id": 128,
+    "title": "Longest Consecutive Sequence",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "24 ms",
+    "memory": "55.3 MB",
+    "date": "2024.09.05"
+  },
+  {
+    "problem_id": 11,
+    "title": "Container With Most Water",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "5 ms",
+    "memory": "58.4 MB",
+    "date": "2024.09.05"
+  },
+  {
+    "problem_id": 2,
+    "title": "Add Two Numbers",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "44.2 MB",
+    "date": "2024.08.15"
+  },
+  {
+    "problem_id": 328,
+    "title": "Odd Even Linked List",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "44.2 MB",
+    "date": "2024.09.05"
+  },
+  {
+    "problem_id": 229,
+    "title": "Majority Element II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "8 ms",
+    "memory": "47.9 MB",
+    "date": "2024.08.23"
+  },
+  {
+    "problem_id": 169,
+    "title": "Majority Element",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "3 ms",
+    "memory": "53.2 MB",
+    "date": "2024.03.31"
+  },
+  {
+    "problem_id": 53,
+    "title": "Maximum Subarray",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "57.1 MB",
+    "date": "2024.09.02"
+  },
+  {
+    "problem_id": 739,
+    "title": "Daily Temperatures",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "77 ms",
+    "memory": "60 MB",
+    "date": "2024.08.31"
+  },
+  {
+    "problem_id": 219,
+    "title": "Contains Duplicate II",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "17 ms",
+    "memory": "57.9 MB",
+    "date": "2024.08.30"
+  },
+  {
+    "problem_id": 1004,
+    "title": "Max Consecutive Ones III",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "10 ms",
+    "memory": "46.5 MB",
+    "date": "2024.08.14"
+  },
+  {
+    "problem_id": 217,
+    "title": "Contains Duplicate",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "18 ms",
+    "memory": "55.1 MB",
+    "date": "2024.03.31"
+  },
+  {
+    "problem_id": 238,
+    "title": "Product of Array Except Self",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "55.9 MB",
+    "date": "2024.08.29"
+  },
+  {
+    "problem_id": 122,
+    "title": "Best Time to Buy and Sell Stock II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "45.6 MB",
+    "date": "2024.08.28"
+  },
+  {
+    "problem_id": 450,
+    "title": "Delete Node in a BST",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "46.1 MB",
+    "date": "2024.08.27"
+  },
+  {
+    "problem_id": 700,
+    "title": "Search in a Binary Search Tree",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "44.8 MB",
+    "date": "2024.08.27"
+  },
+  {
+    "problem_id": 701,
+    "title": "Insert into a Binary Search Tree",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "44.7 MB",
+    "date": "2024.08.27"
+  },
+  {
+    "problem_id": 295,
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "108 ms",
+    "memory": "63.9 MB",
+    "date": "2024.08.26"
+  },
+  {
+    "problem_id": 215,
+    "title": "Kth Largest Element in an Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "61 ms",
+    "memory": "61.8 MB",
+    "date": "2024.08.26"
+  },
+  {
+    "problem_id": 41,
+    "title": "First Missing Positive",
+    "difficulty": "Hard",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "20 ms",
+    "memory": "57.3 MB",
+    "date": "2024.08.25"
+  },
+  {
+    "problem_id": 456,
+    "title": "132 Pattern",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "39 ms",
+    "memory": "76.1 MB",
+    "date": "2024.08.23"
+  },
+  {
+    "problem_id": 160,
+    "title": "Intersection of Two Linked Lists",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "48.6 MB",
+    "date": "2024.08.14"
+  },
+  {
+    "problem_id": 543,
+    "title": "Diameter of Binary Tree",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "44.9 MB",
+    "date": "2024.08.20"
+  },
+  {
+    "problem_id": 104,
+    "title": "Maximum Depth of Binary Tree",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "43 MB",
+    "date": "2024.08.20"
+  },
+  {
+    "problem_id": 222,
+    "title": "Count Complete Tree Nodes",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "47.3 MB",
+    "date": "2024.08.20"
+  },
+  {
+    "problem_id": 145,
+    "title": "Binary Tree Postorder Traversal",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.7 MB",
+    "date": "2024.08.20"
+  },
+  {
+    "problem_id": 144,
+    "title": "Binary Tree Preorder Traversal",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.5 MB",
+    "date": "2024.08.20"
+  },
+  {
+    "problem_id": 283,
+    "title": "Move Zeroes",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "6 ms",
+    "memory": "46.4 MB",
+    "date": "2024.08.19"
+  },
+  {
+    "problem_id": 15,
+    "title": "3Sum",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "32 ms",
+    "memory": "51.3 MB",
+    "date": "2024.08.15"
+  },
+  {
+    "problem_id": 2095,
+    "title": "Delete the Middle Node of a Linked List",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "3 ms",
+    "memory": "64.7 MB",
+    "date": "2024.08.15"
+  },
+  {
+    "problem_id": 2390,
+    "title": "Removing Stars From a String",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "545 ms",
+    "memory": "50.5 MB",
+    "date": "2024.08.13"
+  },
+  {
+    "problem_id": 224,
+    "title": "Basic Calculator",
+    "difficulty": "Hard",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "7 ms",
+    "memory": "43.6 MB",
+    "date": "2024.08.11"
+  },
+  {
+    "problem_id": 735,
+    "title": "Asteroid Collision",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "4 ms",
+    "memory": "45.8 MB",
+    "date": "2024.08.11"
+  },
+  {
+    "problem_id": 503,
+    "title": "Next Greater Element II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "15 ms",
+    "memory": "45.8 MB",
+    "date": "2024.08.07"
+  },
+  {
+    "problem_id": 142,
+    "title": "Linked List Cycle II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "44.7 MB",
+    "date": "2024.08.05"
+  },
+  {
+    "problem_id": 19,
+    "title": "Remove Nth Node From End of List",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.5 MB",
+    "date": "2024.08.05"
+  },
+  {
+    "problem_id": 605,
+    "title": "Can Place Flowers",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "45.5 MB",
+    "date": "2024.05.18"
+  },
+  {
+    "problem_id": 1662,
+    "title": "Check If Two String Arrays are Equivalent",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.3 MB",
+    "date": "2024.04.16"
+  },
+  {
+    "problem_id": 918,
+    "title": "Maximum Sum Circular Subarray",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "3 ms",
+    "memory": "49.8 MB",
+    "date": "2024.04.11"
+  },
+  {
+    "problem_id": 58,
+    "title": "Length of Last Word",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.6 MB",
+    "date": "2024.03.30"
+  },
+  {
+    "problem_id": 392,
+    "title": "Is Subsequence",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "41.1 MB",
+    "date": "2024.03.30"
+  },
+  {
+    "problem_id": 167,
+    "title": "Two Sum II - Input Array Is Sorted",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "1 ms",
+    "memory": "46.5 MB",
+    "date": "2024.03.30"
+  },
+  {
+    "problem_id": 88,
+    "title": "Merge Sorted Array",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "41.8 MB",
+    "date": "2024.03.30"
+  },
+  {
+    "problem_id": 125,
+    "title": "Valid Palindrome",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "2 ms",
+    "memory": "42.8 MB",
+    "date": "2024.03.30"
+  },
+  {
+    "problem_id": 26,
+    "title": "Remove Duplicates from Sorted Array",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "0 ms",
+    "memory": "44.9 MB",
+    "date": "2024.03.29"
+  },
+  {
+    "problem_id": 300,
+    "title": "Longest Increasing Subsequence",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "6 ms",
+    "memory": "43.8 MB",
+    "date": "2024.03.29"
+  },
+  {
+    "problem_id": 680,
+    "title": "Valid Palindrome II",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "language": "Java",
+    "runtime": "4 ms",
+    "memory": "45.3 MB",
+    "date": "2024.03.29"
+  }
+]
