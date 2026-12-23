@@ -1,232 +1,289 @@
-// Categorize questions by topic/data structure
-export const categorizeQuestions = (questions) => {
-  const topicMap = {
-    'Arrays': {
-      keywords: ['Array', 'Subarray', 'Sum', 'Product', 'Sort', 'Duplicate', 'Missing', 'Rotate', 'Merge', 'Move', 'Max Consecutive', 'Contains', 'Best Time', 'Jump', 'Container'],
-      problems: [1, 26, 53, 66, 75, 88, 121, 122, 136, 137, 169, 217, 219, 229, 238, 260, 268, 283, 287, 300, 442, 448, 485, 540, 605, 905, 912, 918, 922, 1004, 1464, 1480, 1752, 2149, 3159, 11, 15, 34, 35, 41, 55, 128, 167, 215, 378, 410, 1985, 2951]
-    },
-    'Strings': {
-      keywords: ['String', 'Parentheses', 'Palindrome', 'Anagram', 'Substring', 'Prefix', 'Word', 'Character'],
-      problems: [8, 14, 58, 125, 151, 205, 242, 344, 392, 409, 451, 680, 796, 1021, 1614, 1662, 1781, 1903, 2390, 2124]
-    },
-    'Binary Trees': {
-      keywords: ['Tree', 'Inorder', 'Preorder', 'Postorder', 'Level Order', 'Depth', 'Diameter'],
-      problems: [94, 100, 101, 102, 103, 104, 110, 144, 145, 199, 222, 226, 236, 513, 543, 951, 965, 114]
-    },
-    'Binary Search Trees': {
-      keywords: ['BST', 'Binary Search Tree'],
-      problems: [96, 98, 108, 109, 450, 700, 701]
-    },
-    'Linked Lists': {
-      keywords: ['Linked List', 'Node'],
-      problems: [2, 19, 21, 141, 142, 148, 160, 206, 234, 328, 2095]
-    },
-    'Dynamic Programming': {
-      keywords: ['Subsequence', 'Subarray', 'Climbing', 'Robber', 'Coin'],
-      problems: [70, 198, 300, 322, 509, 1143]
-    },
-    'Stack': {
-      keywords: ['Parentheses', 'Calculator', 'Temperature', 'Collision', 'Greater Element'],
-      problems: [20, 224, 456, 503, 735, 739, 1021, 1614, 2390]
-    },
-    'Hash Table': {
-      keywords: ['Two Sum', 'Anagram', 'Duplicate', 'Frequency', 'Majority'],
-      problems: [1, 128, 169, 205, 217, 219, 229, 242, 347, 451]
-    },
-    'Binary Search': {
-      keywords: ['Binary Search', 'Search', 'Rotated', 'Sqrt', 'Koko'],
-      problems: [33, 34, 35, 69, 81, 153, 162, 278, 540, 704, 875, 1752]
-    },
-    'Two Pointers': {
-      keywords: ['Two', 'Palindrome', 'Container', 'Sort Colors'],
-      problems: [11, 15, 26, 42, 75, 125, 167, 283, 344, 680]
-    },
-    'Greedy': {
-      keywords: ['Jump', 'Cookies', 'Lemonade', 'Stock'],
-      problems: [55, 121, 122, 455, 605, 860]
-    },
-    'Backtracking': {
-      keywords: ['Combination', 'Permutation', 'Subset', 'Generate'],
-      problems: [22, 39, 40, 46, 47, 78, 90, 216]
-    },
-    'Sorting': {
-      keywords: ['Sort'],
-      problems: [75, 148, 215, 378, 451, 912, 922, 905]
-    },
-    'Bit Manipulation': {
-      keywords: ['Single', 'XOR', 'Bit'],
-      problems: [136, 137, 260, 268, 371]
-    },
-    'Sliding Window': {
-      keywords: ['Substring', 'Subarray', 'Window', 'Consecutive'],
-      problems: [239, 904, 1004]
-    },
-    'Math': {
-      keywords: ['Number', 'Integer', 'Fibonacci', 'Pow', 'Sqrt', 'Swap'],
-      problems: [2, 7, 9, 29, 50, 66, 69, 202, 204, 371, 412, 509, 670]
-    },
-    'Heap': {
-      keywords: ['Kth', 'Median', 'Top K', 'Largest'],
-      problems: [215, 295, 347, 378, 1985]
-    },
-    'Graphs': {
-      keywords: ['Graph', 'Province', 'Island', 'Ladder', 'Network'],
-      problems: [127, 547]
-    },
-    'Design': {
-      keywords: ['Design', 'System', 'History', 'TinyURL', 'Min Stack'],
-      problems: [155, 535, 933, 1472, 1603, 2043]
-    },
-    'Matrix': {
-      keywords: ['Matrix', 'Grid'],
-      problems: [73]
-    },
-    'Database': {
-      keywords: ['Salary', 'SQL'],
-      problems: [176]
-    },
-    'JavaScript': {
-      keywords: ['Hello World Function'],
-      problems: [2667]
-    }
-  }
+// Topics follow LeetCode's own tags: a problem counts under every tag it has,
+// so the topic totals add up to more than the number of problems solved.
 
-  const categorized = {}
-  const questionsByTopic = {}
-
-  // Initialize categories
-  Object.keys(topicMap).forEach(topic => {
-    categorized[topic] = {
-      total: 0,
-      easy: 0,
-      medium: 0,
-      hard: 0,
-      questions: []
-    }
-  })
-
-  // Tag alias map from LeetCode payload topicTags to our topic names
-  const tagAlias = {
-    'Array': 'Arrays',
-    'String': 'Strings',
-    'Binary Tree': 'Binary Trees',
-    'Tree': 'Binary Trees',
-    'Binary Search Tree': 'Binary Search Trees',
-    'Linked List': 'Linked Lists',
-    'Doubly-Linked List': 'Linked Lists',
-    'Dynamic Programming': 'Dynamic Programming',
-    'Stack': 'Stack',
-    'Monotonic Stack': 'Stack',
-    'Hash Table': 'Hash Table',
-    'Binary Search': 'Binary Search',
-    'Two Pointers': 'Two Pointers',
-    'Greedy': 'Greedy',
-    'Backtracking': 'Backtracking',
-    'Sorting': 'Sorting',
-    'Bit Manipulation': 'Bit Manipulation',
-    'Sliding Window': 'Sliding Window',
-    'Math': 'Math',
-    'Heap (Priority Queue)': 'Heap'
-  }
-
-  // Categorize each question
-  questions.forEach(q => {
-    let assigned = false
-
-    // First, try to match by problem ID
-    for (const [topic, data] of Object.entries(topicMap)) {
-      if (data.problems && data.problems.includes(q.problem_id)) {
-        categorized[topic].total++
-        categorized[topic][q.difficulty.toLowerCase()]++
-        categorized[topic].questions.push(q)
-        assigned = true
-        break
-      }
-    }
-
-    // Next, try matching by topicTags from LeetCode payload
-    if (!assigned && Array.isArray(q.topicTags) && q.topicTags.length > 0) {
-      for (const tag of q.topicTags) {
-        const mapped = tagAlias[tag]
-        if (mapped && categorized[mapped]) {
-          categorized[mapped].total++
-          categorized[mapped][q.difficulty.toLowerCase()]++
-          categorized[mapped].questions.push(q)
-          assigned = true
-          break
-        }
-      }
-    }
-
-    // If not matched by ID, try matching by keywords in title
-    if (!assigned) {
-      for (const [topic, data] of Object.entries(topicMap)) {
-        const titleLower = q.title.toLowerCase()
-        const matchesKeyword = data.keywords.some(keyword => 
-          titleLower.includes(keyword.toLowerCase())
-        )
-        
-        if (matchesKeyword) {
-          categorized[topic].total++
-          categorized[topic][q.difficulty.toLowerCase()]++
-          categorized[topic].questions.push(q)
-          assigned = true
-          break
-        }
-      }
-    }
-
-    // If still not assigned, put in "Other"
-    if (!assigned) {
-      if (!categorized['Other']) {
-        categorized['Other'] = {
-          total: 0,
-          easy: 0,
-          medium: 0,
-          hard: 0,
-          questions: []
-        }
-      }
-      categorized['Other'].total++
-      categorized['Other'][q.difficulty.toLowerCase()]++
-      categorized['Other'].questions.push(q)
-    }
-  })
-
-  // Remove empty categories
-  Object.keys(categorized).forEach(topic => {
-    if (categorized[topic].total === 0) {
-      delete categorized[topic]
-    }
-  })
-
-  return categorized
+// Used when a question has no topicTags of its own
+const TAGS = {
+  1: ["Array", "Hash Table"],
+  2: ["Linked List", "Math", "Recursion"],
+  3: ["Hash Table", "String", "Sliding Window"],
+  5: ["Two Pointers", "String", "Dynamic Programming"],
+  7: ["Math"],
+  8: ["String"],
+  9: ["Math"],
+  11: ["Array", "Two Pointers", "Greedy"],
+  14: ["Array", "String", "Trie"],
+  15: ["Array", "Two Pointers", "Sorting"],
+  17: ["Hash Table", "String", "Backtracking"],
+  19: ["Linked List", "Two Pointers"],
+  20: ["String", "Stack"],
+  21: ["Linked List", "Recursion"],
+  22: ["String", "Dynamic Programming", "Backtracking"],
+  26: ["Array", "Two Pointers"],
+  29: ["Math", "Bit Manipulation"],
+  31: ["Array", "Two Pointers"],
+  33: ["Array", "Binary Search"],
+  34: ["Array", "Binary Search"],
+  35: ["Array", "Binary Search"],
+  39: ["Array", "Backtracking"],
+  40: ["Array", "Backtracking"],
+  41: ["Array", "Hash Table"],
+  42: ["Array", "Two Pointers", "Dynamic Programming", "Stack", "Monotonic Stack"],
+  46: ["Array", "Backtracking"],
+  47: ["Array", "Backtracking", "Sorting"],
+  50: ["Math", "Recursion"],
+  53: ["Array", "Divide and Conquer", "Dynamic Programming"],
+  55: ["Array", "Dynamic Programming", "Greedy"],
+  58: ["String"],
+  61: ["Linked List", "Two Pointers"],
+  66: ["Array", "Math"],
+  69: ["Math", "Binary Search"],
+  70: ["Math", "Dynamic Programming", "Memoization"],
+  73: ["Array", "Hash Table", "Matrix"],
+  75: ["Array", "Two Pointers", "Sorting"],
+  78: ["Array", "Backtracking", "Bit Manipulation"],
+  80: ["Array", "Two Pointers"],
+  81: ["Array", "Binary Search"],
+  83: ["Linked List"],
+  88: ["Array", "Two Pointers", "Sorting"],
+  90: ["Array", "Backtracking", "Bit Manipulation"],
+  92: ["Linked List"],
+  94: ["Stack", "Tree", "Depth-First Search", "Binary Tree"],
+  96: ["Math", "Dynamic Programming", "Tree", "Binary Search Tree", "Binary Tree"],
+  98: ["Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  100: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  101: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  102: ["Tree", "Breadth-First Search", "Binary Tree"],
+  103: ["Tree", "Breadth-First Search", "Binary Tree"],
+  104: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  107: ["Tree", "Breadth-First Search", "Binary Tree"],
+  108: ["Array", "Divide and Conquer", "Tree", "Binary Search Tree", "Binary Tree"],
+  109: ["Linked List", "Divide and Conquer", "Tree", "Binary Search Tree", "Binary Tree"],
+  110: ["Tree", "Depth-First Search", "Binary Tree"],
+  111: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  112: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  113: ["Backtracking", "Tree", "Depth-First Search", "Binary Tree"],
+  114: ["Linked List", "Stack", "Tree", "Depth-First Search", "Binary Tree"],
+  121: ["Array", "Dynamic Programming"],
+  122: ["Array", "Dynamic Programming", "Greedy"],
+  125: ["Two Pointers", "String"],
+  127: ["Hash Table", "String", "Breadth-First Search"],
+  128: ["Array", "Hash Table", "Union Find"],
+  136: ["Array", "Bit Manipulation"],
+  137: ["Array", "Bit Manipulation"],
+  141: ["Hash Table", "Linked List", "Two Pointers"],
+  142: ["Hash Table", "Linked List", "Two Pointers"],
+  144: ["Stack", "Tree", "Depth-First Search", "Binary Tree"],
+  145: ["Stack", "Tree", "Depth-First Search", "Binary Tree"],
+  148: ["Linked List", "Two Pointers", "Divide and Conquer", "Sorting", "Merge Sort"],
+  151: ["Two Pointers", "String"],
+  152: ["Array", "Dynamic Programming"],
+  153: ["Array", "Binary Search"],
+  155: ["Stack", "Design"],
+  160: ["Hash Table", "Linked List", "Two Pointers"],
+  162: ["Array", "Binary Search"],
+  167: ["Array", "Two Pointers", "Binary Search"],
+  169: ["Array", "Hash Table", "Divide and Conquer", "Sorting", "Counting"],
+  176: ["Database"],
+  189: ["Array", "Math", "Two Pointers"],
+  198: ["Array", "Dynamic Programming"],
+  199: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  202: ["Hash Table", "Math", "Two Pointers"],
+  203: ["Linked List", "Recursion"],
+  204: ["Array", "Math", "Enumeration", "Number Theory"],
+  205: ["Hash Table", "String"],
+  206: ["Linked List", "Recursion"],
+  209: ["Array", "Binary Search", "Sliding Window", "Prefix Sum"],
+  215: ["Array", "Divide and Conquer", "Sorting", "Heap (Priority Queue)", "Quickselect"],
+  216: ["Array", "Backtracking"],
+  217: ["Array", "Hash Table", "Sorting"],
+  219: ["Array", "Hash Table", "Sliding Window"],
+  222: ["Binary Search", "Bit Manipulation", "Tree", "Binary Tree"],
+  224: ["Math", "String", "Stack", "Recursion"],
+  226: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  229: ["Array", "Hash Table", "Sorting", "Counting"],
+  231: ["Math", "Bit Manipulation", "Recursion"],
+  234: ["Linked List", "Two Pointers", "Stack", "Recursion"],
+  236: ["Tree", "Depth-First Search", "Binary Tree"],
+  237: ["Linked List"],
+  238: ["Array", "Prefix Sum"],
+  239: ["Array", "Queue", "Sliding Window", "Heap (Priority Queue)", "Monotonic Queue"],
+  242: ["Hash Table", "String", "Sorting"],
+  258: ["Math", "Simulation", "Number Theory"],
+  260: ["Array", "Bit Manipulation"],
+  263: ["Math"],
+  268: ["Array", "Hash Table", "Math", "Binary Search", "Bit Manipulation", "Sorting"],
+  283: ["Array", "Two Pointers"],
+  287: ["Array", "Two Pointers", "Binary Search", "Bit Manipulation"],
+  295: ["Two Pointers", "Design", "Sorting", "Heap (Priority Queue)", "Data Stream"],
+  300: ["Array", "Binary Search", "Dynamic Programming"],
+  316: ["String", "Stack", "Greedy", "Monotonic Stack"],
+  322: ["Array", "Dynamic Programming", "Breadth-First Search"],
+  328: ["Linked List"],
+  344: ["Two Pointers", "String"],
+  347: ["Array", "Hash Table", "Divide and Conquer", "Sorting", "Heap (Priority Queue)", "Bucket Sort", "Counting", "Quickselect"],
+  349: ["Array", "Hash Table", "Two Pointers", "Binary Search", "Sorting"],
+  371: ["Math", "Bit Manipulation"],
+  378: ["Array", "Binary Search", "Sorting", "Heap (Priority Queue)", "Matrix"],
+  387: ["Hash Table", "String", "Queue", "Counting"],
+  392: ["Two Pointers", "String", "Dynamic Programming"],
+  394: ["String", "Stack", "Recursion"],
+  402: ["String", "Stack", "Greedy", "Monotonic Stack"],
+  409: ["Hash Table", "String", "Greedy"],
+  410: ["Array", "Binary Search", "Dynamic Programming", "Greedy", "Prefix Sum"],
+  412: ["Math", "String", "Simulation"],
+  414: ["Array", "Sorting"],
+  429: ["Tree", "Breadth-First Search"],
+  442: ["Array", "Hash Table"],
+  448: ["Array", "Hash Table"],
+  450: ["Tree", "Binary Search Tree", "Binary Tree"],
+  451: ["Hash Table", "String", "Sorting", "Heap (Priority Queue)", "Bucket Sort", "Counting"],
+  455: ["Array", "Two Pointers", "Greedy", "Sorting"],
+  456: ["Array", "Binary Search", "Stack", "Monotonic Stack", "Ordered Set"],
+  485: ["Array"],
+  494: ["Array", "Dynamic Programming", "Backtracking"],
+  503: ["Array", "Stack", "Monotonic Stack"],
+  509: ["Math", "Dynamic Programming", "Recursion", "Memoization"],
+  513: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  515: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  518: ["Array", "Dynamic Programming"],
+  535: ["Hash Table", "String", "Design", "Hash Function"],
+  540: ["Array", "Binary Search"],
+  543: ["Tree", "Depth-First Search", "Binary Tree"],
+  547: ["Depth-First Search", "Breadth-First Search", "Union Find", "Graph"],
+  560: ["Array", "Hash Table", "Prefix Sum"],
+  567: ["Hash Table", "Two Pointers", "String", "Sliding Window"],
+  605: ["Array", "Greedy"],
+  617: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  670: ["Math", "Greedy"],
+  680: ["Two Pointers", "String", "Greedy"],
+  700: ["Tree", "Binary Search Tree", "Binary Tree"],
+  701: ["Tree", "Binary Search Tree", "Binary Tree"],
+  704: ["Array", "Binary Search"],
+  735: ["Array", "Stack", "Simulation"],
+  739: ["Array", "Stack", "Monotonic Stack"],
+  746: ["Array", "Dynamic Programming"],
+  796: ["String", "String Matching"],
+  852: ["Array", "Binary Search"],
+  860: ["Array", "Greedy"],
+  875: ["Array", "Binary Search"],
+  896: ["Array"],
+  904: ["Array", "Hash Table", "Sliding Window"],
+  905: ["Array", "Two Pointers", "Sorting"],
+  912: ["Array", "Divide and Conquer", "Sorting", "Heap (Priority Queue)", "Merge Sort", "Bucket Sort", "Radix Sort", "Counting Sort"],
+  918: ["Array", "Divide and Conquer", "Dynamic Programming", "Queue", "Monotonic Queue"],
+  922: ["Array", "Two Pointers", "Sorting"],
+  933: ["Design", "Queue", "Data Stream"],
+  951: ["Tree", "Depth-First Search", "Binary Tree"],
+  958: ["Tree", "Breadth-First Search", "Binary Tree"],
+  961: ["Array", "Hash Table"],
+  965: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  1004: ["Array", "Binary Search", "Sliding Window", "Prefix Sum"],
+  1021: ["String", "Stack"],
+  1143: ["String", "Dynamic Programming"],
+  1161: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  1448: ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  1464: ["Array", "Sorting", "Heap (Priority Queue)"],
+  1472: ["Array", "Linked List", "Stack", "Design", "Doubly-Linked List", "Data Stream"],
+  1480: ["Array", "Prefix Sum"],
+  1493: ["Array", "Dynamic Programming", "Sliding Window"],
+  1603: ["Design", "Simulation", "Counting"],
+  1614: ["String", "Stack"],
+  1662: ["Array", "String"],
+  1752: ["Array"],
+  1781: ["Hash Table", "String", "Counting"],
+  1903: ["Math", "String", "Greedy"],
+  1922: ["Math", "Recursion"],
+  1985: ["Array", "String", "Divide and Conquer", "Sorting", "Heap (Priority Queue)", "Quickselect"],
+  2043: ["Array", "Hash Table", "Design", "Simulation"],
+  2095: ["Linked List", "Two Pointers"],
+  2124: ["String"],
+  2149: ["Array", "Two Pointers", "Simulation"],
+  2390: ["String", "Stack", "Simulation"],
+  2529: ["Array", "Binary Search", "Counting"],
+  2583: ["Tree", "Breadth-First Search", "Sorting", "Binary Tree"],
+  2615: ["Array", "Hash Table", "Prefix Sum"],
+  2951: ["Array", "Enumeration"],
+  3159: ["Array", "Hash Table"]
 }
 
-// Topic metadata with icons and colors
+const DISPLAY_NAMES = {
+  "Array": "Arrays",
+  "String": "Strings",
+  "Binary Tree": "Binary Trees",
+  "Binary Search Tree": "Binary Search Trees",
+  "Linked List": "Linked Lists",
+  "Heap (Priority Queue)": "Heap",
+  "Graph": "Graphs"
+}
+
 export const topicMetadata = {
-  'Arrays': { icon: '📊', color: 'from-blue-500 to-cyan-500', bgColor: 'bg-blue-500/20' },
-  'Strings': { icon: '📝', color: 'from-purple-500 to-pink-500', bgColor: 'bg-purple-500/20' },
-  'Binary Trees': { icon: '🌳', color: 'from-green-500 to-emerald-500', bgColor: 'bg-green-500/20' },
-  'Binary Search Trees': { icon: '🔍', color: 'from-teal-500 to-cyan-500', bgColor: 'bg-teal-500/20' },
-  'Linked Lists': { icon: '⛓️', color: 'from-indigo-500 to-purple-500', bgColor: 'bg-indigo-500/20' },
-  'Dynamic Programming': { icon: '🎯', color: 'from-orange-500 to-red-500', bgColor: 'bg-orange-500/20' },
-  'Stack': { icon: '📚', color: 'from-yellow-500 to-orange-500', bgColor: 'bg-yellow-500/20' },
-  'Hash Table': { icon: '🗂️', color: 'from-pink-500 to-rose-500', bgColor: 'bg-pink-500/20' },
-  'Binary Search': { icon: '🔎', color: 'from-blue-500 to-indigo-500', bgColor: 'bg-blue-500/20' },
-  'Two Pointers': { icon: '👉', color: 'from-cyan-500 to-blue-500', bgColor: 'bg-cyan-500/20' },
-  'Greedy': { icon: '💰', color: 'from-green-500 to-teal-500', bgColor: 'bg-green-500/20' },
-  'Backtracking': { icon: '🔙', color: 'from-red-500 to-pink-500', bgColor: 'bg-red-500/20' },
-  'Sorting': { icon: '🔢', color: 'from-violet-500 to-purple-500', bgColor: 'bg-violet-500/20' },
-  'Bit Manipulation': { icon: '⚡', color: 'from-yellow-500 to-amber-500', bgColor: 'bg-yellow-500/20' },
-  'Sliding Window': { icon: '🪟', color: 'from-sky-500 to-blue-500', bgColor: 'bg-sky-500/20' },
-  'Math': { icon: '➗', color: 'from-emerald-500 to-green-500', bgColor: 'bg-emerald-500/20' },
-  'Heap': { icon: '⛰️', color: 'from-orange-500 to-yellow-500', bgColor: 'bg-orange-500/20' },
-  'Graphs': { icon: '🕸️', color: 'from-indigo-500 to-blue-500', bgColor: 'bg-indigo-500/20' },
-  'Design': { icon: '🛠️', color: 'from-slate-500 to-zinc-600', bgColor: 'bg-slate-500/20' },
-  'Matrix': { icon: '🔲', color: 'from-cyan-500 to-teal-500', bgColor: 'bg-cyan-500/20' },
-  'Database': { icon: '🗄️', color: 'from-amber-500 to-orange-500', bgColor: 'bg-amber-500/20' },
-  'JavaScript': { icon: '🟨', color: 'from-yellow-400 to-amber-500', bgColor: 'bg-yellow-400/20' },
-  'Other': { icon: '📦', color: 'from-gray-500 to-slate-500', bgColor: 'bg-gray-500/20' }
+  'Arrays': { icon: '📊', color: 'from-slate-800 to-indigo-900', bgColor: 'bg-indigo-500/15' },
+  'Hash Table': { icon: '🗂️', color: 'from-slate-800 to-purple-900', bgColor: 'bg-purple-500/15' },
+  'Linked Lists': { icon: '⛓️', color: 'from-slate-800 to-blue-900', bgColor: 'bg-blue-500/15' },
+  'Math': { icon: '➗', color: 'from-slate-800 to-teal-900', bgColor: 'bg-teal-500/15' },
+  'Recursion': { icon: '🔄', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Strings': { icon: '📝', color: 'from-slate-800 to-violet-900', bgColor: 'bg-violet-500/15' },
+  'Sliding Window': { icon: '🪟', color: 'from-slate-800 to-sky-900', bgColor: 'bg-sky-500/15' },
+  'Two Pointers': { icon: '👉', color: 'from-slate-800 to-cyan-900', bgColor: 'bg-cyan-500/15' },
+  'Dynamic Programming': { icon: '🎯', color: 'from-slate-800 to-amber-900', bgColor: 'bg-amber-500/15' },
+  'Greedy': { icon: '💰', color: 'from-slate-800 to-emerald-900', bgColor: 'bg-emerald-500/15' },
+  'Trie': { icon: '🔤', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Sorting': { icon: '🔢', color: 'from-slate-800 to-indigo-900', bgColor: 'bg-indigo-500/15' },
+  'Backtracking': { icon: '🔙', color: 'from-slate-800 to-rose-900', bgColor: 'bg-rose-500/15' },
+  'Stack': { icon: '📚', color: 'from-slate-800 to-zinc-800', bgColor: 'bg-zinc-500/15' },
+  'Bit Manipulation': { icon: '⚡', color: 'from-slate-800 to-amber-900', bgColor: 'bg-amber-500/15' },
+  'Binary Search': { icon: '🔎', color: 'from-slate-800 to-sky-900', bgColor: 'bg-sky-500/15' },
+  'Monotonic Stack': { icon: '📶', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Divide and Conquer': { icon: '✂️', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Memoization': { icon: '🧠', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Matrix': { icon: '🔲', color: 'from-slate-800 to-cyan-900', bgColor: 'bg-cyan-500/15' },
+  'Tree': { icon: '🌲', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Depth-First Search': { icon: '🤿', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Binary Trees': { icon: '🌳', color: 'from-slate-800 to-emerald-900', bgColor: 'bg-emerald-500/15' },
+  'Binary Search Trees': { icon: '🔍', color: 'from-slate-800 to-teal-900', bgColor: 'bg-teal-500/15' },
+  'Breadth-First Search': { icon: '🌊', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Union Find': { icon: '🔗', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Merge Sort': { icon: '🔀', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Design': { icon: '🛠️', color: 'from-slate-800 to-zinc-800', bgColor: 'bg-zinc-500/15' },
+  'Counting': { icon: '🧮', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Database': { icon: '🗄️', color: 'from-slate-800 to-amber-900', bgColor: 'bg-amber-500/15' },
+  'Enumeration': { icon: '📋', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Number Theory': { icon: '🔢', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Prefix Sum': { icon: '➕', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Heap': { icon: '⛰️', color: 'from-slate-800 to-orange-900', bgColor: 'bg-orange-500/15' },
+  'Quickselect': { icon: '🎚️', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Queue': { icon: '📥', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Monotonic Queue': { icon: '📈', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Simulation': { icon: '⚙️', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Data Stream': { icon: '📡', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Bucket Sort': { icon: '🪣', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Ordered Set': { icon: '🗂️', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Hash Function': { icon: '#️⃣', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Graphs': { icon: '🕸️', color: 'from-slate-800 to-indigo-900', bgColor: 'bg-indigo-500/15' },
+  'String Matching': { icon: '🎯', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Radix Sort': { icon: '🧮', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Counting Sort': { icon: '📊', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Doubly-Linked List': { icon: '↔️', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' },
+  'Other': { icon: '📦', color: 'from-slate-800 to-slate-700', bgColor: 'bg-slate-500/15' }
 }
 
+const FALLBACK = topicMetadata['Other']
+
+export const categorizeQuestions = questions => {
+  const result = {}
+
+  for (const q of questions) {
+    const tags = q.topicTags?.length ? q.topicTags : TAGS[q.problem_id] ?? ['Other']
+
+    for (const tag of tags) {
+      const name = DISPLAY_NAMES[tag] ?? tag
+      topicMetadata[name] ??= FALLBACK
+      const group = (result[name] ??= { total: 0, easy: 0, medium: 0, hard: 0, questions: [] })
+      group.total++
+      group[q.difficulty.toLowerCase()]++
+      group.questions.push(q)
+    }
+  }
+
+  return Object.fromEntries(Object.entries(result).sort(([, a], [, b]) => b.total - a.total))
+}

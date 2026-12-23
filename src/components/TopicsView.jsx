@@ -3,13 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, ChevronUp, BarChart3, PieChart, Search, ArrowLeft } from 'lucide-react'
 import { categorizeQuestions, topicMetadata } from '../utils/categorizeQuestions'
 import { Doughnut, Bar } from 'react-chartjs-2'
+import QuestionsList from './QuestionsList'
 
 export default function TopicsView({ questions }) {
   const [expandedTopics, setExpandedTopics] = useState({})
   const [selectedTopic, setSelectedTopic] = useState(null)
   const [searchTerm, setSearchTerm] = useState('')
-  const [topicSearch, setTopicSearch] = useState('')
-  const [topicDiff, setTopicDiff] = useState('All')
   const [viewMode, setViewMode] = useState('grid') // 'grid' or 'list'
 
   const categorized = useMemo(() => categorizeQuestions(questions), [questions])
@@ -30,138 +29,74 @@ export default function TopicsView({ questions }) {
 
   const toggleTopic = (topic) => {
     setSelectedTopic(topic)
-    setTopicSearch('')
-    setTopicDiff('All')
   }
 
-  // Dedicated Topic Detail Page
+  // Dedicated Topic Detail Page (reuses full TanStack Table QuestionsList)
   if (selectedTopic && categorized[selectedTopic]) {
     const data = categorized[selectedTopic]
     const metadata = topicMetadata[selectedTopic] || topicMetadata['Other']
-    const detailQuestions = data.questions
-      .filter(q => topicDiff === 'All' || q.difficulty === topicDiff)
-      .filter(q =>
-        !topicSearch.trim() ||
-        q.title.toLowerCase().includes(topicSearch.toLowerCase()) ||
-        q.problem_id.toString().includes(topicSearch)
-      )
-      .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+    const rated = data.questions.filter(q => typeof q.rating === 'number')
+    const avgElo = rated.length
+      ? Math.round(rated.reduce((sum, q) => sum + q.rating, 0) / rated.length)
+      : 0
 
     return (
       <div className="space-y-6">
         <button
           onClick={() => setSelectedTopic(null)}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-white/10 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-white/20 transition-all"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-white/10 border border-gray-200 dark:border-white/15 text-sm font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-white/20 transition-all shadow-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Topics
         </button>
 
-        <div className={`bg-gradient-to-br ${metadata.color} rounded-xl p-8 shadow-xl text-white`}>
-          <div className="flex items-center gap-4 mb-4">
-            <span className="text-5xl">{metadata.icon}</span>
+        <div className={`bg-gradient-to-br ${metadata.color} rounded-2xl p-7 shadow-lg text-white`}>
+          <div className="flex items-center gap-4 mb-5">
+            <span className="text-4xl">{metadata.icon}</span>
             <div>
               <h2 className="text-3xl font-bold">{selectedTopic}</h2>
-              <p className="text-white/90">{data.total} problems solved</p>
+              <p className="text-white/90 text-sm">{data.total} problems solved</p>
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-4 mt-4">
-            <div className="bg-white/20 rounded-lg p-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="bg-white/15 backdrop-blur-sm rounded-xl p-3.5">
               <p className="text-xs text-white/80">Easy</p>
-              <p className="text-2xl font-bold">{data.easy}</p>
+              <p className="text-2xl font-bold font-mono">{data.easy}</p>
             </div>
-            <div className="bg-white/20 rounded-lg p-3">
+            <div className="bg-white/15 backdrop-blur-sm rounded-xl p-3.5">
               <p className="text-xs text-white/80">Medium</p>
-              <p className="text-2xl font-bold">{data.medium}</p>
+              <p className="text-2xl font-bold font-mono">{data.medium}</p>
             </div>
-            <div className="bg-white/20 rounded-lg p-3">
+            <div className="bg-white/15 backdrop-blur-sm rounded-xl p-3.5">
               <p className="text-xs text-white/80">Hard</p>
-              <p className="text-2xl font-bold">{data.hard}</p>
+              <p className="text-2xl font-bold font-mono">{data.hard}</p>
+            </div>
+            <div className="bg-white/15 backdrop-blur-sm rounded-xl p-3.5">
+              <p className="text-xs text-white/80">Avg Elo</p>
+              <p className="text-2xl font-bold font-mono">{avgElo}</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-gray-300 dark:border-white/20 flex flex-col md:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
-            <input
-              type="text"
-              placeholder={`Search inside ${selectedTopic}...`}
-              value={topicSearch}
-              onChange={(e) => setTopicSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-lg text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
-            />
-          </div>
-          <select
-            value={topicDiff}
-            onChange={(e) => setTopicDiff(e.target.value)}
-            className="px-4 py-2.5 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-lg text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
-          >
-            <option value="All" className="bg-white dark:bg-gray-900">All Difficulties</option>
-            <option value="Easy" className="bg-white dark:bg-gray-900">Easy</option>
-            <option value="Medium" className="bg-white dark:bg-gray-900">Medium</option>
-            <option value="Hard" className="bg-white dark:bg-gray-900">Hard</option>
-          </select>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {detailQuestions.map(q => (
-            <div
-              key={q.problem_id}
-              className="bg-white dark:bg-white/10 rounded-xl p-4 border border-gray-300 dark:border-white/20 shadow"
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-purple-600 dark:text-purple-300 text-sm font-mono">#{q.problem_id}</span>
-                <span className={`px-2 py-0.5 rounded text-xs font-medium ${
-                  q.difficulty === 'Easy' ? 'bg-green-500/20 text-green-700 dark:text-green-300' :
-                  q.difficulty === 'Medium' ? 'bg-yellow-500/20 text-yellow-700 dark:text-yellow-300' :
-                  'bg-red-500/20 text-red-700 dark:text-red-300'
-                }`}>
-                  {q.difficulty}
-                </span>
-              </div>
-              <h3 className="text-gray-900 dark:text-white font-semibold mb-2">{q.title}</h3>
-              <div className="flex items-center justify-between text-xs text-gray-600 dark:text-purple-200">
-                <span>{q.language || 'Java'}</span>
-                <span>{(q.date || '').replace(/\./g, '-')}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <QuestionsList questions={data.questions} />
       </div>
     )
   }
 
-  // Prepare data for overall topic distribution chart
+  // Prepare data for overall topic distribution chart (refined muted palette)
+  const palette = [
+    '#6366f1', '#8b5cf6', '#10b981', '#14b8a6', '#3b82f6', '#f59e0b',
+    '#64748b', '#a855f7', '#0ea5e9', '#06b6d4', '#22c55e', '#f43f5e',
+    '#4f46e5', '#eab308', '#38bdf8', '#2dd4bf', '#fb923c', '#818cf8',
+    '#71717a', '#0891b2', '#d97706', '#ca8a04',
+  ]
   const topicDistributionData = {
     labels: sortedTopics.map(([topic]) => topic),
     datasets: [{
       data: sortedTopics.map(([, data]) => data.total),
-      backgroundColor: sortedTopics.map(([topic]) => {
-        const colors = {
-          'Arrays': 'rgba(59, 130, 246, 0.8)',
-          'Strings': 'rgba(168, 85, 247, 0.8)',
-          'Binary Trees': 'rgba(34, 197, 94, 0.8)',
-          'Binary Search Trees': 'rgba(20, 184, 166, 0.8)',
-          'Linked Lists': 'rgba(99, 102, 241, 0.8)',
-          'Dynamic Programming': 'rgba(249, 115, 22, 0.8)',
-          'Stack': 'rgba(234, 179, 8, 0.8)',
-          'Hash Table': 'rgba(236, 72, 153, 0.8)',
-          'Binary Search': 'rgba(59, 130, 246, 0.8)',
-          'Two Pointers': 'rgba(6, 182, 212, 0.8)',
-          'Greedy': 'rgba(16, 185, 129, 0.8)',
-          'Backtracking': 'rgba(239, 68, 68, 0.8)',
-          'Sorting': 'rgba(139, 92, 246, 0.8)',
-          'Bit Manipulation': 'rgba(251, 191, 36, 0.8)',
-          'Sliding Window': 'rgba(14, 165, 233, 0.8)',
-          'Math': 'rgba(16, 185, 129, 0.8)',
-          'Heap': 'rgba(249, 115, 22, 0.8)',
-          'Other': 'rgba(107, 114, 128, 0.8)'
-        }
-        return colors[topic] || 'rgba(107, 114, 128, 0.8)'
-      }),
-      borderWidth: 2,
-      borderColor: '#fff'
+      backgroundColor: sortedTopics.map((_, i) => palette[i % palette.length]),
+      borderWidth: 1,
+      borderColor: 'rgba(15, 23, 42, 0.35)'
     }]
   }
 
@@ -169,31 +104,34 @@ export default function TopicsView({ questions }) {
     <div className="space-y-6">
       {/* Header with Stats */}
       <motion.div 
-        className="bg-gradient-to-br from-purple-500/30 to-blue-500/30 backdrop-blur-lg rounded-xl p-8 border border-purple-400/30 shadow-xl"
-        initial={{ opacity: 0, y: -20 }}
+        className="bg-white/90 dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl p-7 border border-gray-200 dark:border-white/10 shadow-sm"
+        initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-          <BarChart3 className="w-8 h-8" />
+        <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-1 flex items-center gap-3">
+          <BarChart3 className="w-7 h-7 text-indigo-500" />
           Topics Mastery
         </h2>
+        <p className="text-sm text-gray-500 dark:text-slate-400">
+          Click any topic to explore all solved problems, Elo ratings, and company tags.
+        </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-            <p className="text-gray-700 dark:text-purple-200 text-sm mb-1">Total Topics</p>
-            <p className="text-4xl font-bold text-gray-900 dark:text-white">{sortedTopics.length}</p>
+          <div className="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl p-4">
+            <p className="text-gray-500 dark:text-slate-400 text-xs uppercase tracking-wider mb-1">Total Topics</p>
+            <p className="text-3xl font-bold font-mono text-gray-900 dark:text-white">{sortedTopics.length}</p>
           </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-            <p className="text-gray-700 dark:text-purple-200 text-sm mb-1">Total Problems</p>
-            <p className="text-4xl font-bold text-gray-900 dark:text-white">{questions.length}</p>
+          <div className="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl p-4">
+            <p className="text-gray-500 dark:text-slate-400 text-xs uppercase tracking-wider mb-1">Total Problems</p>
+            <p className="text-3xl font-bold font-mono text-gray-900 dark:text-white">{questions.length}</p>
           </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-            <p className="text-gray-700 dark:text-purple-200 text-sm mb-1">Top Topic</p>
+          <div className="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl p-4">
+            <p className="text-gray-500 dark:text-slate-400 text-xs uppercase tracking-wider mb-1">Top Topic</p>
             <p className="text-2xl font-bold text-gray-900 dark:text-white">{sortedTopics[0]?.[0] || 'N/A'}</p>
-            <p className="text-sm text-gray-700 dark:text-purple-300">{sortedTopics[0]?.[1].total} problems</p>
+            <p className="text-xs font-mono text-indigo-600 dark:text-indigo-400">{sortedTopics[0]?.[1].total} problems</p>
           </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-            <p className="text-gray-700 dark:text-purple-200 text-sm mb-1">Avg per Topic</p>
-            <p className="text-4xl font-bold text-gray-900 dark:text-white">
+          <div className="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl p-4">
+            <p className="text-gray-500 dark:text-slate-400 text-xs uppercase tracking-wider mb-1">Avg per Topic</p>
+            <p className="text-3xl font-bold font-mono text-gray-900 dark:text-white">
               {(questions.length / sortedTopics.length).toFixed(1)}
             </p>
           </div>

@@ -1,218 +1,586 @@
 import { useState, useMemo } from 'react'
-import { Search, Filter, Clock, Zap, Tag } from 'lucide-react'
+import {
+  useReactTable,
+  getCoreRowModel,
+  getSortedRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  flexRender,
+} from '@tanstack/react-table'
+import {
+  Search,
+  Filter,
+  Tag,
+  LayoutGrid,
+  Table2,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Zap,
+  RotateCcw,
+} from 'lucide-react'
 import { motion } from 'framer-motion'
 import { categorizeQuestions } from '../utils/categorizeQuestions'
+import pyqData from '../../pyq.json'
+
+const formatCompanyName = (slug) =>
+  slug
+    .split('-')
+    .map(part => (part.length <= 2 ? part.toUpperCase() : part[0].toUpperCase() + part.slice(1)))
+    .join(' ')
+
+const DIFF_ORDER = { Easy: 1, Medium: 2, Hard: 3 }
+
+const getDifficultyClasses = (difficulty) => {
+  switch (difficulty) {
+    case 'Easy':
+      return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+    case 'Medium':
+      return 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
+    case 'Hard':
+      return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30'
+    default:
+      return 'bg-gray-500/15 text-gray-700 dark:text-gray-300 border-gray-500/30'
+  }
+}
+
+const getRatingClasses = (rating) => {
+  if (rating >= 1850) return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30'
+  if (rating >= 1500) return 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
+  if (rating >= 1250) return 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30'
+  return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+}
 
 export default function QuestionsList({ questions }) {
-  const [searchTerm, setSearchTerm] = useState('')
-  const [difficultyFilter, setDifficultyFilter] = useState('All')
-  const [topicFilter, setTopicFilter] = useState('All')
-  const [sortBy, setSortBy] = useState('date')
+  const [globalFilter, setGlobalFilter] = useState('')
+  const [columnFilters, setColumnFilters] = useState([])
+  const [sorting, setSorting] = useState([{ id: 'date', desc: true }])
+  const [viewMode, setViewMode] = useState('table') // 'table' | 'cards'
+  const [expandedCompanies, setExpandedCompanies] = useState({})
 
-  const { topicNames, questionTopicMap } = useMemo(() => {
+  const toggleCompanies = (pid) => {
+    setExpandedCompanies(prev => ({ ...prev, [pid]: !prev[pid] }))
+  }
+
+  const { topicNames, companyNames, enrichedData } = useMemo(() => {
     const categorized = categorizeQuestions(questions)
-    const map = {}
+    const topicMap = {}
     Object.entries(categorized).forEach(([topic, data]) => {
       data.questions.forEach(q => {
-        map[q.problem_id] = topic
+        topicMap[q.problem_id] = topic
       })
+    })
+    const pyqMap = new Map()
+    pyqData.forEach(entry => {
+      const pid = Number(entry.problemNumber)
+      if (Number.isFinite(pid)) pyqMap.set(pid, entry.companies || [])
+    })
+    const allCompanies = new Set()
+    const enriched = questions.map(q => {
+      const companies = pyqMap.get(q.problem_id) || []
+      companies.forEach(c => allCompanies.add(c))
+      return {
+        ...q,
+        topic: topicMap[q.problem_id] || 'Other',
+        companies,
+        companiesText: companies.map(formatCompanyName).join(' '),
+        language: q.language || 'Java',
+        dateFormatted: (q.date || '').replace(/\./g, '-'),
+        rating_source: q.rating_source || 'estimated',
+      }
     })
     return {
       topicNames: Object.keys(categorized).sort(),
-      questionTopicMap: map
+      companyNames: Array.from(allCompanies).sort(),
+      enrichedData: enriched,
     }
   }, [questions])
 
-  let filteredQuestions = [...questions]
+  const columns = useMemo(
+    () => [
+      {
+        accessorKey: 'problem_id',
+        header: '#',
+        cell: ({ getValue }) => (
+          <span className="font-mono text-xs text-purple-600 dark:text-purple-300">
+            {getValue()}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'title',
+        header: 'Problem',
+        cell: ({ getValue }) => (
+          <span className="font-medium text-gray-900 dark:text-white">{getValue()}</span>
+        ),
+      },
+      {
+        accessorKey: 'topic',
+        header: 'Topic',
+        filterFn: 'equals',
+        cell: ({ getValue }) => (
+          <span className="px-2 py-0.5 rounded-md text-xs font-medium bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
+            {getValue()}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'companies',
+        header: 'Companies',
+        enableSorting: false,
+        filterFn: (row, _columnId, filterValue) => {
+          if (!filterValue) return true
+          return (row.original.companies || []).includes(filterValue)
+        },
+        cell: ({ getValue, row }) => {
+          const list = getValue() || []
+          if (list.length === 0) return <span className="text-xs text-gray-400">—</span>
+          const pid = row.original.problem_id
+          const isExpanded = Boolean(expandedCompanies[pid])
+          const visible = isExpanded ? list : list.slice(0, 4)
+          return (
+            <div className="flex flex-wrap items-center gap-1 max-w-[320px]">
+              {visible.map(slug => (
+                <span
+                  key={slug}
+                  className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20"
+                >
+                  {formatCompanyName(slug)}
+                </span>
+              ))}
+              {list.length > 4 && (
+                <button
+                  type="button"
+                  onClick={() => toggleCompanies(pid)}
+                  className="px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-purple-500/15 text-purple-700 dark:text-purple-300 hover:bg-purple-500/25 transition-colors cursor-pointer"
+                >
+                  {isExpanded ? 'Show less' : `+${list.length - 4} more`}
+                </button>
+              )}
+            </div>
+          )
+        },
+      },
+      {
+        accessorKey: 'difficulty',
+        header: 'Difficulty',
+        filterFn: 'equals',
+        sortingFn: (a, b) =>
+          (DIFF_ORDER[a.original.difficulty] || 0) - (DIFF_ORDER[b.original.difficulty] || 0),
+        cell: ({ getValue }) => (
+          <span className={`px-2 py-0.5 rounded-md text-xs font-medium border ${getDifficultyClasses(getValue())}`}>
+            {getValue()}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'rating',
+        header: 'Elo Rating',
+        cell: ({ row }) => {
+          const rating = row.original.rating
+          const source = row.original.rating_source
+          if (!rating) return '—'
+          return (
+            <span className="inline-flex items-center gap-1.5">
+              <span className={`px-2 py-0.5 rounded-md text-xs font-mono font-semibold border ${getRatingClasses(rating)}`}>
+                {rating}
+              </span>
+              <span className="text-[10px] uppercase tracking-wide text-gray-400">
+                {source === 'zerotrac' ? 'ZT' : 'EST'}
+              </span>
+            </span>
+          )
+        },
+      },
+      {
+        accessorKey: 'rating_source',
+        header: 'Source',
+        filterFn: 'equals',
+        enableSorting: false,
+        cell: ({ getValue }) => (
+          <span className="text-xs text-gray-500 dark:text-gray-400">
+            {getValue() === 'zerotrac' ? 'Zerotrac' : 'Estimated'}
+          </span>
+        ),
+      },
+      {
+        accessorKey: 'language',
+        header: 'Language',
+        cell: ({ getValue }) => (
+          <span className="text-xs text-gray-600 dark:text-gray-300">{getValue()}</span>
+        ),
+      },
+      {
+        accessorKey: 'date',
+        header: 'Date',
+        cell: ({ row }) => (
+          <span className="text-xs font-mono text-gray-500 dark:text-gray-400">
+            {row.original.dateFormatted}
+          </span>
+        ),
+      },
+    ],
+    [expandedCompanies]
+  )
 
-  // Apply search filter
-  if (searchTerm) {
-    filteredQuestions = filteredQuestions.filter(q =>
-      q.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      q.problem_id.toString().includes(searchTerm)
-    )
-  }
+  const table = useReactTable({
+    data: enrichedData,
+    columns,
+    state: {
+      globalFilter,
+      columnFilters,
+      sorting,
+    },
+    onGlobalFilterChange: setGlobalFilter,
+    onColumnFiltersChange: setColumnFilters,
+    onSortingChange: setSorting,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    initialState: {
+      pagination: { pageSize: 50 },
+      columnVisibility: { rating_source: false },
+    },
+  })
 
-  // Apply difficulty filter
-  if (difficultyFilter !== 'All') {
-    filteredQuestions = filteredQuestions.filter(q => q.difficulty === difficultyFilter)
-  }
+  const filteredRows = table.getFilteredRowModel().rows
+  const summary = useMemo(() => {
+    const total = filteredRows.length
+    const easy = filteredRows.filter(r => r.original.difficulty === 'Easy').length
+    const medium = filteredRows.filter(r => r.original.difficulty === 'Medium').length
+    const hard = filteredRows.filter(r => r.original.difficulty === 'Hard').length
+    const rated = filteredRows.filter(r => typeof r.original.rating === 'number')
+    const avgElo = rated.length
+      ? Math.round(rated.reduce((sum, r) => sum + r.original.rating, 0) / rated.length)
+      : 0
+    return { total, easy, medium, hard, avgElo }
+  }, [filteredRows])
 
-  // Apply topic filter
-  if (topicFilter !== 'All') {
-    filteredQuestions = filteredQuestions.filter(q => questionTopicMap[q.problem_id] === topicFilter)
-  }
+  const hasActiveFilters = globalFilter !== '' || columnFilters.length > 0
 
-  // Apply sorting
-  if (sortBy === 'date') {
-    filteredQuestions.sort((a, b) => b.date.localeCompare(a.date))
-  } else if (sortBy === 'difficulty') {
-    const diffOrder = { 'Easy': 1, 'Medium': 2, 'Hard': 3 }
-    filteredQuestions.sort((a, b) => diffOrder[a.difficulty] - diffOrder[b.difficulty])
-  } else if (sortBy === 'id') {
-    filteredQuestions.sort((a, b) => a.problem_id - b.problem_id)
-  } else if (sortBy === 'rating') {
-    filteredQuestions.sort((a, b) => (b.rating || 0) - (a.rating || 0))
-  }
-
-  const getDifficultyColor = (difficulty) => {
-    switch(difficulty) {
-      case 'Easy': return 'bg-green-500/20 text-green-700 dark:text-green-300 border-green-500/30'
-      case 'Medium': return 'bg-yellow-500/20 text-yellow-700 dark:text-yellow-300 border-yellow-500/30'
-      case 'Hard': return 'bg-red-500/20 text-red-700 dark:text-red-300 border-red-500/30'
-      default: return 'bg-gray-500/20 text-gray-700 dark:text-gray-300 border-gray-500/30'
-    }
+  const resetFilters = () => {
+    setGlobalFilter('')
+    setColumnFilters([])
   }
 
   return (
     <div className="space-y-6">
-      {/* Filters and Search */}
-      <motion.div 
-        className="bg-white dark:bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-gray-300 dark:border-white/20 shadow-lg"
-        initial={{ opacity: 0, y: 20 }}
+      {/* Toolbar & Filters */}
+      <motion.div
+        className="bg-white/90 dark:bg-white/5 backdrop-blur-xl rounded-2xl p-5 border border-gray-200 dark:border-white/15 shadow-sm"
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          {/* Search */}
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+          {/* Global Search */}
+          <div className="relative md:col-span-4">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
               type="text"
-              placeholder="Search problems..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-lg text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              placeholder="Search ID, problem, or topic..."
+              value={globalFilter ?? ''}
+              onChange={(e) => setGlobalFilter(e.target.value)}
+              className="w-full pl-9 pr-4 py-2.5 text-sm bg-gray-50 dark:bg-white/10 border border-gray-200 dark:border-white/15 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
             />
           </div>
 
-          {/* Difficulty Filter */}
-          <div className="relative">
-            <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
+          {/* Difficulty Column Filter */}
+          <div className="relative md:col-span-2">
+            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
             <select
-              value={difficultyFilter}
-              onChange={(e) => setDifficultyFilter(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-lg text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none cursor-pointer"
+              value={table.getColumn('difficulty')?.getFilterValue() ?? ''}
+              onChange={(e) =>
+                table.getColumn('difficulty')?.setFilterValue(e.target.value || undefined)
+              }
+              className="w-full pl-9 pr-3 py-2.5 text-sm bg-gray-50 dark:bg-white/10 border border-gray-200 dark:border-white/15 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none cursor-pointer"
             >
-              <option value="All" className="bg-white dark:bg-gray-900">All Difficulties</option>
+              <option value="" className="bg-white dark:bg-gray-900">All Difficulties</option>
               <option value="Easy" className="bg-white dark:bg-gray-900">Easy</option>
               <option value="Medium" className="bg-white dark:bg-gray-900">Medium</option>
               <option value="Hard" className="bg-white dark:bg-gray-900">Hard</option>
             </select>
           </div>
 
-          {/* Topic Filter */}
-          <div className="relative">
-            <Tag className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
+          {/* Topic Column Filter */}
+          <div className="relative md:col-span-3">
+            <Tag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
             <select
-              value={topicFilter}
-              onChange={(e) => setTopicFilter(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-lg text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none cursor-pointer"
+              value={table.getColumn('topic')?.getFilterValue() ?? ''}
+              onChange={(e) =>
+                table.getColumn('topic')?.setFilterValue(e.target.value || undefined)
+              }
+              className="w-full pl-9 pr-3 py-2.5 text-sm bg-gray-50 dark:bg-white/10 border border-gray-200 dark:border-white/15 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none cursor-pointer"
             >
-              <option value="All" className="bg-white dark:bg-gray-900">All Topics</option>
+              <option value="" className="bg-white dark:bg-gray-900">All Topics</option>
               {topicNames.map(topic => (
                 <option key={topic} value={topic} className="bg-white dark:bg-gray-900">{topic}</option>
               ))}
             </select>
           </div>
 
-          {/* Sort */}
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="w-full px-4 py-3 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-lg text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none cursor-pointer"
-          >
-            <option value="date" className="bg-white dark:bg-gray-900">Sort by Date</option>
-            <option value="difficulty" className="bg-white dark:bg-gray-900">Sort by Difficulty</option>
-            <option value="rating" className="bg-white dark:bg-gray-900">Sort by Elo Rating</option>
-            <option value="id" className="bg-white dark:bg-gray-900">Sort by Problem ID</option>
-          </select>
+          {/* Rating Source Filter */}
+          <div className="md:col-span-2">
+            <select
+              value={table.getColumn('rating_source')?.getFilterValue() ?? ''}
+              onChange={(e) =>
+                table.getColumn('rating_source')?.setFilterValue(e.target.value || undefined)
+              }
+              className="w-full px-3 py-2.5 text-sm bg-gray-50 dark:bg-white/10 border border-gray-200 dark:border-white/15 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none cursor-pointer"
+            >
+              <option value="" className="bg-white dark:bg-gray-900">All Ratings</option>
+              <option value="zerotrac" className="bg-white dark:bg-gray-900">Zerotrac Only</option>
+              <option value="estimated" className="bg-white dark:bg-gray-900">Estimated Only</option>
+            </select>
+          </div>
+
+          {/* View Toggle */}
+          <div className="md:col-span-1 flex items-center bg-gray-100 dark:bg-white/10 rounded-xl p-1 border border-gray-200 dark:border-white/15">
+            <button
+              onClick={() => setViewMode('table')}
+              title="Table View"
+              className={`flex-1 flex items-center justify-center py-1.5 rounded-lg transition-all ${
+                viewMode === 'table'
+                  ? 'bg-white dark:bg-purple-600 text-purple-600 dark:text-white shadow-sm'
+                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+              }`}
+            >
+              <Table2 className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setViewMode('cards')}
+              title="Cards View"
+              className={`flex-1 flex items-center justify-center py-1.5 rounded-lg transition-all ${
+                viewMode === 'cards'
+                  ? 'bg-white dark:bg-purple-600 text-purple-600 dark:text-white shadow-sm'
+                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+              }`}
+            >
+              <LayoutGrid className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        <div className="mt-4 flex items-center gap-4 text-sm text-gray-700 dark:text-purple-200">
-          <span>Showing {filteredQuestions.length} of {questions.length} problems</span>
+        {/* Summary Pills + Reset */}
+        <div className="mt-4 pt-4 border-t border-gray-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-200 font-medium">
+              Showing {summary.total} / {questions.length}
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-medium">
+              Easy {summary.easy}
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-medium">
+              Medium {summary.medium}
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 font-medium">
+              Hard {summary.hard}
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 font-mono font-medium">
+              Avg Elo {summary.avgElo}
+            </span>
+          </div>
+
+          {hasActiveFilters && (
+            <button
+              onClick={resetFilters}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-700 dark:text-gray-200 transition-colors"
+            >
+              <RotateCcw className="w-3 h-3" />
+              Reset filters
+            </button>
+          )}
         </div>
       </motion.div>
 
-      {/* Questions Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {filteredQuestions.map((question, idx) => (
-          <motion.div
-            key={idx}
-            className="bg-white dark:bg-white/10 backdrop-blur-lg rounded-xl p-5 border border-gray-300 dark:border-white/20 hover:bg-gray-50 dark:hover:bg-white/15 transition-all shadow-lg"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.02 }}
-            whileHover={{ scale: 1.02 }}
-          >
-            <div className="flex items-start justify-between mb-3">
-              <div className="flex-1">
-                <div className="flex items-center flex-wrap gap-2 mb-2">
-                  <span className="text-purple-600 dark:text-purple-300 text-sm font-mono">#{question.problem_id}</span>
-                  <span className={`px-2 py-1 rounded-md text-xs font-medium border ${getDifficultyColor(question.difficulty)}`}>
-                    {question.difficulty}
-                  </span>
-                  {questionTopicMap[question.problem_id] && (
-                    <span className="px-2 py-1 rounded-md text-xs font-medium bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/30">
-                      {questionTopicMap[question.problem_id]}
+      {/* Data Table View (TanStack Table) */}
+      {viewMode === 'table' ? (
+        <div className="bg-white/90 dark:bg-white/5 backdrop-blur-xl rounded-2xl border border-gray-200 dark:border-white/15 shadow-sm overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                {table.getHeaderGroups().map(headerGroup => (
+                  <tr
+                    key={headerGroup.id}
+                    className="bg-gray-50 dark:bg-white/10 border-b border-gray-200 dark:border-white/10 text-xs uppercase tracking-wider text-gray-500 dark:text-purple-200"
+                  >
+                    {headerGroup.headers.map(header => {
+                      const canSort = header.column.getCanSort()
+                      const sorted = header.column.getIsSorted()
+                      return (
+                        <th
+                          key={header.id}
+                          onClick={canSort ? header.column.getToggleSortingHandler() : undefined}
+                          className={`py-3.5 px-4 font-semibold whitespace-nowrap ${
+                            canSort ? 'cursor-pointer select-none hover:text-purple-600 dark:hover:text-white' : ''
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-1">
+                            {flexRender(header.column.columnDef.header, header.getContext())}
+                            {canSort && (
+                              sorted === 'asc' ? <ArrowUp className="w-3 h-3 text-purple-500" /> :
+                              sorted === 'desc' ? <ArrowDown className="w-3 h-3 text-purple-500" /> :
+                              <ArrowUpDown className="w-3 h-3 opacity-40" />
+                            )}
+                          </span>
+                        </th>
+                      )
+                    })}
+                  </tr>
+                ))}
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-white/10 text-sm">
+                {table.getRowModel().rows.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="py-10 text-center text-gray-500 dark:text-gray-400">
+                      No problems match your filters.
+                    </td>
+                  </tr>
+                ) : (
+                  table.getRowModel().rows.map(row => (
+                    <tr
+                      key={row.id}
+                      className="hover:bg-purple-50/50 dark:hover:bg-white/5 transition-colors"
+                    >
+                      {row.getVisibleCells().map(cell => (
+                        <td key={cell.id} className="py-3 px-4 whitespace-nowrap">
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </td>
+                      ))}
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Pagination Footer */}
+          <div className="px-4 py-3 border-t border-gray-200 dark:border-white/10 bg-gray-50/50 dark:bg-white/5 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-600 dark:text-gray-300">
+            <div className="flex items-center gap-2">
+              <span>Rows per page:</span>
+              <select
+                value={table.getState().pagination.pageSize}
+                onChange={(e) => table.setPageSize(Number(e.target.value))}
+                className="px-2 py-1 rounded-lg bg-white dark:bg-white/10 border border-gray-200 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              >
+                {[15, 25, 50, 100, 202].map(size => (
+                  <option key={size} value={size} className="bg-white dark:bg-gray-900">
+                    {size}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span>
+                Page <strong>{table.getState().pagination.pageIndex + 1}</strong> of{' '}
+                <strong>{table.getPageCount() || 1}</strong>
+              </span>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => table.previousPage()}
+                  disabled={!table.getCanPreviousPage()}
+                  className="p-1.5 rounded-lg border border-gray-200 dark:border-white/15 bg-white dark:bg-white/10 disabled:opacity-40 hover:bg-gray-100 dark:hover:bg-white/20"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => table.nextPage()}
+                  disabled={!table.getCanNextPage()}
+                  className="p-1.5 rounded-lg border border-gray-200 dark:border-white/15 bg-white dark:bg-white/10 disabled:opacity-40 hover:bg-gray-100 dark:hover:bg-white/20"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* Cards View */
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {table.getRowModel().rows.map(row => {
+            const q = row.original
+            return (
+              <div
+                key={q.problem_id}
+                className="bg-white/90 dark:bg-white/5 backdrop-blur-xl rounded-2xl p-5 border border-gray-200 dark:border-white/15 hover:border-purple-400/50 hover:shadow-md transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-purple-600 dark:text-purple-300 text-xs font-mono font-semibold">
+                      #{q.problem_id}
                     </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className={`px-2 py-0.5 rounded-md text-xs font-medium border ${getDifficultyClasses(q.difficulty)}`}>
+                        {q.difficulty}
+                      </span>
+                      {q.rating && (
+                        <span className={`px-2 py-0.5 rounded-md text-xs font-mono font-semibold border ${getRatingClasses(q.rating)}`}>
+                          {q.rating}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <h3 className="text-gray-900 dark:text-white font-semibold text-base leading-snug mb-3">
+                    {q.title}
+                  </h3>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-xs text-gray-500 dark:text-purple-200/80 pt-3 border-t border-gray-100 dark:border-white/10">
+                    <span className="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 font-medium">
+                      {q.topic}
+                    </span>
+                    <span className="font-medium">{q.language}</span>
+                    <span className="font-mono">{q.dateFormatted}</span>
+                  </div>
+
+                  {q.companies?.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1">
+                      {(expandedCompanies[q.problem_id] ? q.companies : q.companies.slice(0, 4)).map(slug => (
+                        <span
+                          key={slug}
+                          className="px-1.5 py-0.5 rounded text-[11px] font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20"
+                        >
+                          {formatCompanyName(slug)}
+                        </span>
+                      ))}
+                      {q.companies.length > 4 && (
+                        <button
+                          type="button"
+                          onClick={() => toggleCompanies(q.problem_id)}
+                          className="px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-purple-500/15 text-purple-700 dark:text-purple-300 hover:bg-purple-500/25 transition-colors cursor-pointer"
+                        >
+                          {expandedCompanies[q.problem_id] ? 'Show less' : `+${q.companies.length - 4} more`}
+                        </button>
+                      )}
+                    </div>
                   )}
-                  {question.rating && (
-                    <span className="px-2 py-1 rounded-md text-xs font-mono font-medium bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                      Elo {question.rating}
-                    </span>
+
+                  {(q.runtime || q.memory) && (
+                    <div className="flex items-center gap-4 text-xs">
+                      {q.runtime && (
+                        <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-300">
+                          <Clock className="w-3.5 h-3.5" />
+                          {q.runtime}
+                        </span>
+                      )}
+                      {q.memory && (
+                        <span className="flex items-center gap-1 text-sky-600 dark:text-sky-300">
+                          <Zap className="w-3.5 h-3.5" />
+                          {q.memory}
+                        </span>
+                      )}
+                    </div>
                   )}
                 </div>
-                <h3 className="text-gray-900 dark:text-white font-semibold text-lg mb-2">{question.title}</h3>
               </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 text-sm">
-              <div className="bg-gray-100 dark:bg-white/5 rounded-lg p-2">
-                <p className="text-gray-600 dark:text-purple-300 text-xs mb-1">Language</p>
-                <p className="text-gray-900 dark:text-white font-medium">{question.language || '—'}</p>
-              </div>
-              <div className="bg-gray-100 dark:bg-white/5 rounded-lg p-2">
-                <p className="text-gray-600 dark:text-purple-300 text-xs mb-1">Date</p>
-                <p className="text-gray-900 dark:text-white font-medium">{question.date.replace(/\./g, '-')}</p>
-              </div>
-            </div>
-
-            {(question.runtime || question.memory) && (
-              <div className="mt-3 flex items-center gap-4 text-sm">
-                {question.runtime && (
-                  <div className="flex items-center gap-1 text-green-600 dark:text-green-300">
-                    <Clock className="w-4 h-4" />
-                    <span>{question.runtime}</span>
-                  </div>
-                )}
-                {question.memory && (
-                  <div className="flex items-center gap-1 text-blue-600 dark:text-blue-300">
-                    <Zap className="w-4 h-4" />
-                    <span>{question.memory}</span>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {question.status && (
-              <div className="mt-3">
-                <span className="inline-block px-3 py-1 bg-green-500/20 text-green-700 dark:text-green-300 rounded-full text-xs font-medium border border-green-500/30">
-                  ✓ {question.status}
-                </span>
-              </div>
-            )}
-          </motion.div>
-        ))}
-      </div>
-
-      {filteredQuestions.length === 0 && (
-        <motion.div 
-          className="bg-white dark:bg-white/10 backdrop-blur-lg rounded-xl p-12 border border-gray-300 dark:border-white/20 text-center shadow-lg"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-        >
-          <p className="text-gray-700 dark:text-purple-200 text-lg">No problems found matching your criteria</p>
-        </motion.div>
+            )
+          })}
+        </div>
       )}
     </div>
   )

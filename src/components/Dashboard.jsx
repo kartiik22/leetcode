@@ -70,12 +70,17 @@ export default function Dashboard({ stats }) {
       currentDate.setDate(currentDate.getDate() + 1)
     }
     
-    // Sample data to show every 7th day for better readability
+    // Sample data to show every 7th day for better readability, always including the latest day
     const sampledDates = []
     const sampledCounts = []
     for (let i = 0; i < dates.length; i += 7) {
       sampledDates.push(dates[i])
       sampledCounts.push(cumulativeCounts[i])
+    }
+    const lastIdx = dates.length - 1
+    if (lastIdx >= 0 && lastIdx % 7 !== 0) {
+      sampledDates.push(dates[lastIdx])
+      sampledCounts.push(cumulativeCounts[lastIdx])
     }
     
     return { dates: sampledDates, counts: sampledCounts }
