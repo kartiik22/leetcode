@@ -67,10 +67,11 @@ export default function QuestionsList({ questions }) {
 
   const { topicNames, companyNames, enrichedData } = useMemo(() => {
     const categorized = categorizeQuestions(questions)
-    const topicMap = {}
+    const topicsByPid = {}
     Object.entries(categorized).forEach(([topic, data]) => {
       data.questions.forEach(q => {
-        topicMap[q.problem_id] = topic
+        if (!topicsByPid[q.problem_id]) topicsByPid[q.problem_id] = []
+        topicsByPid[q.problem_id].push(topic)
       })
     })
     const pyqMap = new Map()
@@ -82,9 +83,12 @@ export default function QuestionsList({ questions }) {
     const enriched = questions.map(q => {
       const companies = pyqMap.get(q.problem_id) || []
       companies.forEach(c => allCompanies.add(c))
+      const topics = topicsByPid[q.problem_id] || ['Other']
       return {
         ...q,
-        topic: topicMap[q.problem_id] || 'Other',
+        topic: topics[0],
+        topics,
+        topicsText: topics.join(' '),
         companies,
         companiesText: companies.map(formatCompanyName).join(' '),
         language: q.language || 'Java',
@@ -120,12 +124,28 @@ export default function QuestionsList({ questions }) {
       {
         accessorKey: 'topic',
         header: 'Topic',
-        filterFn: 'equals',
-        cell: ({ getValue }) => (
-          <span className="px-2 py-0.5 rounded-md text-xs font-medium bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
-            {getValue()}
-          </span>
-        ),
+        filterFn: (row, _columnId, filterValue) => {
+          if (!filterValue) return true
+          return (row.original.topics || []).includes(filterValue)
+        },
+        cell: ({ row }) => {
+          const list = row.original.topics || []
+          return (
+            <div className="flex flex-wrap gap-1 max-w-[200px]">
+              {list.slice(0, 2).map(t => (
+                <span
+                  key={t}
+                  className="px-2 py-0.5 rounded-md text-xs font-medium bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20"
+                >
+                  {t}
+                </span>
+              ))}
+              {list.length > 2 && (
+                <span className="text-[11px] text-gray-400 font-mono">+{list.length - 2}</span>
+              )}
+            </div>
+          )
+        },
       },
       {
         accessorKey: 'companies',
