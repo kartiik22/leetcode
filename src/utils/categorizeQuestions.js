@@ -66,7 +66,7 @@ const TAGS = {
   121: ["Array", "Dynamic Programming"],
   122: ["Array", "Dynamic Programming", "Greedy"],
   125: ["Two Pointers", "String"],
-  127: ["Hash Table", "String", "Breadth-First Search"],
+  127: ["Hash Table", "String", "Breadth-First Search", "Graph"],
   128: ["Array", "Hash Table", "Union Find"],
   136: ["Array", "Bit Manipulation"],
   137: ["Array", "Bit Manipulation"],
