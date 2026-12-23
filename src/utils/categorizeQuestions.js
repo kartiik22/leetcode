@@ -3,11 +3,11 @@ export const categorizeQuestions = (questions) => {
   const topicMap = {
     'Arrays': {
       keywords: ['Array', 'Subarray', 'Sum', 'Product', 'Sort', 'Duplicate', 'Missing', 'Rotate', 'Merge', 'Move', 'Max Consecutive', 'Contains', 'Best Time', 'Jump', 'Container'],
-      problems: [1, 26, 53, 66, 75, 88, 121, 122, 136, 137, 169, 217, 219, 229, 238, 260, 268, 283, 287, 300, 442, 448, 485, 540, 605, 905, 912, 918, 922, 1004, 1464, 1480, 1752, 2149, 3159, 11, 15, 34, 35, 41, 55, 128, 167, 215, 378, 410, 1985]
+      problems: [1, 26, 53, 66, 75, 88, 121, 122, 136, 137, 169, 217, 219, 229, 238, 260, 268, 283, 287, 300, 442, 448, 485, 540, 605, 905, 912, 918, 922, 1004, 1464, 1480, 1752, 2149, 3159, 11, 15, 34, 35, 41, 55, 128, 167, 215, 378, 410, 1985, 2951]
     },
     'Strings': {
       keywords: ['String', 'Parentheses', 'Palindrome', 'Anagram', 'Substring', 'Prefix', 'Word', 'Character'],
-      problems: [8, 14, 58, 125, 151, 205, 242, 344, 392, 409, 451, 680, 796, 1021, 1614, 1662, 1781, 1903, 2390]
+      problems: [8, 14, 58, 125, 151, 205, 242, 344, 392, 409, 451, 680, 796, 1021, 1614, 1662, 1781, 1903, 2390, 2124]
     },
     'Binary Trees': {
       keywords: ['Tree', 'Inorder', 'Preorder', 'Postorder', 'Level Order', 'Depth', 'Diameter'],
@@ -27,7 +27,7 @@ export const categorizeQuestions = (questions) => {
     },
     'Stack': {
       keywords: ['Parentheses', 'Calculator', 'Temperature', 'Collision', 'Greater Element'],
-      problems: [20, 224, 503, 735, 739, 1021, 1614, 2390]
+      problems: [20, 224, 456, 503, 735, 739, 1021, 1614, 2390]
     },
     'Hash Table': {
       keywords: ['Two Sum', 'Anagram', 'Duplicate', 'Frequency', 'Majority'],
@@ -35,11 +35,11 @@ export const categorizeQuestions = (questions) => {
     },
     'Binary Search': {
       keywords: ['Binary Search', 'Search', 'Rotated', 'Sqrt', 'Koko'],
-      problems: [33, 34, 35, 69, 81, 153, 278, 540, 704, 875, 1752]
+      problems: [33, 34, 35, 69, 81, 153, 162, 278, 540, 704, 875, 1752]
     },
     'Two Pointers': {
       keywords: ['Two', 'Palindrome', 'Container', 'Sort Colors'],
-      problems: [11, 15, 26, 75, 125, 167, 283, 344, 680]
+      problems: [11, 15, 26, 42, 75, 125, 167, 283, 344, 680]
     },
     'Greedy': {
       keywords: ['Jump', 'Cookies', 'Lemonade', 'Stock'],
@@ -59,15 +59,35 @@ export const categorizeQuestions = (questions) => {
     },
     'Sliding Window': {
       keywords: ['Substring', 'Subarray', 'Window', 'Consecutive'],
-      problems: [239, 1004]
+      problems: [239, 904, 1004]
     },
     'Math': {
       keywords: ['Number', 'Integer', 'Fibonacci', 'Pow', 'Sqrt', 'Swap'],
-      problems: [2, 7, 9, 29, 50, 66, 69, 202, 371, 412, 509, 670]
+      problems: [2, 7, 9, 29, 50, 66, 69, 202, 204, 371, 412, 509, 670]
     },
     'Heap': {
       keywords: ['Kth', 'Median', 'Top K', 'Largest'],
       problems: [215, 295, 347, 378, 1985]
+    },
+    'Graphs': {
+      keywords: ['Graph', 'Province', 'Island', 'Ladder', 'Network'],
+      problems: [127, 547]
+    },
+    'Design': {
+      keywords: ['Design', 'System', 'History', 'TinyURL', 'Min Stack'],
+      problems: [155, 535, 933, 1472, 1603, 2043]
+    },
+    'Matrix': {
+      keywords: ['Matrix', 'Grid'],
+      problems: [73]
+    },
+    'Database': {
+      keywords: ['Salary', 'SQL'],
+      problems: [176]
+    },
+    'JavaScript': {
+      keywords: ['Hello World Function'],
+      problems: [2667]
     }
   }
 
@@ -85,10 +105,34 @@ export const categorizeQuestions = (questions) => {
     }
   })
 
+  // Tag alias map from LeetCode payload topicTags to our topic names
+  const tagAlias = {
+    'Array': 'Arrays',
+    'String': 'Strings',
+    'Binary Tree': 'Binary Trees',
+    'Tree': 'Binary Trees',
+    'Binary Search Tree': 'Binary Search Trees',
+    'Linked List': 'Linked Lists',
+    'Doubly-Linked List': 'Linked Lists',
+    'Dynamic Programming': 'Dynamic Programming',
+    'Stack': 'Stack',
+    'Monotonic Stack': 'Stack',
+    'Hash Table': 'Hash Table',
+    'Binary Search': 'Binary Search',
+    'Two Pointers': 'Two Pointers',
+    'Greedy': 'Greedy',
+    'Backtracking': 'Backtracking',
+    'Sorting': 'Sorting',
+    'Bit Manipulation': 'Bit Manipulation',
+    'Sliding Window': 'Sliding Window',
+    'Math': 'Math',
+    'Heap (Priority Queue)': 'Heap'
+  }
+
   // Categorize each question
   questions.forEach(q => {
     let assigned = false
-    
+
     // First, try to match by problem ID
     for (const [topic, data] of Object.entries(topicMap)) {
       if (data.problems && data.problems.includes(q.problem_id)) {
@@ -97,6 +141,20 @@ export const categorizeQuestions = (questions) => {
         categorized[topic].questions.push(q)
         assigned = true
         break
+      }
+    }
+
+    // Next, try matching by topicTags from LeetCode payload
+    if (!assigned && Array.isArray(q.topicTags) && q.topicTags.length > 0) {
+      for (const tag of q.topicTags) {
+        const mapped = tagAlias[tag]
+        if (mapped && categorized[mapped]) {
+          categorized[mapped].total++
+          categorized[mapped][q.difficulty.toLowerCase()]++
+          categorized[mapped].questions.push(q)
+          assigned = true
+          break
+        }
       }
     }
 
@@ -164,6 +222,11 @@ export const topicMetadata = {
   'Sliding Window': { icon: '🪟', color: 'from-sky-500 to-blue-500', bgColor: 'bg-sky-500/20' },
   'Math': { icon: '➗', color: 'from-emerald-500 to-green-500', bgColor: 'bg-emerald-500/20' },
   'Heap': { icon: '⛰️', color: 'from-orange-500 to-yellow-500', bgColor: 'bg-orange-500/20' },
+  'Graphs': { icon: '🕸️', color: 'from-indigo-500 to-blue-500', bgColor: 'bg-indigo-500/20' },
+  'Design': { icon: '🛠️', color: 'from-slate-500 to-zinc-600', bgColor: 'bg-slate-500/20' },
+  'Matrix': { icon: '🔲', color: 'from-cyan-500 to-teal-500', bgColor: 'bg-cyan-500/20' },
+  'Database': { icon: '🗄️', color: 'from-amber-500 to-orange-500', bgColor: 'bg-amber-500/20' },
+  'JavaScript': { icon: '🟨', color: 'from-yellow-400 to-amber-500', bgColor: 'bg-yellow-400/20' },
   'Other': { icon: '📦', color: 'from-gray-500 to-slate-500', bgColor: 'bg-gray-500/20' }
 }
 

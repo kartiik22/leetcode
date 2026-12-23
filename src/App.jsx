@@ -49,7 +49,9 @@ function App() {
     // Languages used
     const languageMap = {}
     questionsData.forEach(q => {
-      languageMap[q.language] = (languageMap[q.language] || 0) + 1
+      if (q.language) {
+        languageMap[q.language] = (languageMap[q.language] || 0) + 1
+      }
     })
 
     return {

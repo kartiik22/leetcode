@@ -1,5 +1,718 @@
 [
   {
+    "problem_id": 1493,
+    "title": "Longest Subarray of 1's After Deleting One Element",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.12.23",
+    "titleSlug": "longest-subarray-of-1s-after-deleting-one-element",
+    "lastSubmittedAt": "2026-12-23T21:36:56+00:00",
+    "numSubmitted": 3,
+    "questionStatus": "SOLVED",
+    "lastResult": "AC",
+    "topicTags": [
+      "Array",
+      "Dynamic Programming",
+      "Sliding Window"
+    ],
+    "language": "Java",
+    "rating": 1423,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 414,
+    "title": "Third Maximum Number",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.12.23",
+    "titleSlug": "third-maximum-number",
+    "lastSubmittedAt": "2026-12-23T11:38:06+00:00",
+    "numSubmitted": 4,
+    "questionStatus": "SOLVED",
+    "lastResult": "AC",
+    "topicTags": [
+      "Array",
+      "Sorting"
+    ],
+    "language": "Java",
+    "rating": 1180,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 515,
+    "title": "Find Largest Value in Each Tree Row",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.12.23",
+    "titleSlug": "find-largest-value-in-each-tree-row",
+    "lastSubmittedAt": "2026-12-23T11:22:32+00:00",
+    "numSubmitted": 1,
+    "questionStatus": "SOLVED",
+    "lastResult": "AC",
+    "topicTags": [
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Binary Tree"
+    ],
+    "language": "Java",
+    "rating": 1350,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 958,
+    "title": "Check Completeness of a Binary Tree",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.12.23",
+    "titleSlug": "check-completeness-of-a-binary-tree",
+    "lastSubmittedAt": "2026-12-23T11:20:48+00:00",
+    "numSubmitted": 1,
+    "questionStatus": "SOLVED",
+    "lastResult": "AC",
+    "topicTags": [
+      "Tree",
+      "Breadth-First Search",
+      "Binary Tree"
+    ],
+    "language": "Java",
+    "rating": 1703,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 258,
+    "title": "Add Digits",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.12.22",
+    "titleSlug": "add-digits",
+    "lastSubmittedAt": "2026-12-22T21:32:12+00:00",
+    "numSubmitted": 1,
+    "questionStatus": "SOLVED",
+    "lastResult": "AC",
+    "topicTags": [
+      "Math",
+      "Simulation",
+      "Number Theory"
+    ],
+    "language": "Java",
+    "rating": 1200,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 1448,
+    "title": "Count Good Nodes in Binary Tree",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.12.22",
+    "titleSlug": "count-good-nodes-in-binary-tree",
+    "lastSubmittedAt": "2026-12-22T21:17:45+00:00",
+    "numSubmitted": 2,
+    "questionStatus": "SOLVED",
+    "lastResult": "AC",
+    "topicTags": [
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Binary Tree"
+    ],
+    "language": "Java",
+    "rating": 1360,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 567,
+    "title": "Permutation in String",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.12.22",
+    "titleSlug": "permutation-in-string",
+    "lastSubmittedAt": "2026-12-22T20:40:12+00:00",
+    "numSubmitted": 3,
+    "questionStatus": "SOLVED",
+    "lastResult": "AC",
+    "topicTags": [
+      "Hash Table",
+      "Two Pointers",
+      "String",
+      "Sliding Window"
+    ],
+    "language": "Java",
+    "rating": 1530,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 152,
+    "title": "Maximum Product Subarray",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.12.22",
+    "titleSlug": "maximum-product-subarray",
+    "lastSubmittedAt": "2026-12-22T19:07:11+00:00",
+    "numSubmitted": 2,
+    "questionStatus": "SOLVED",
+    "lastResult": "AC",
+    "topicTags": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "language": "Java",
+    "rating": 1700,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 316,
+    "title": "Remove Duplicate Letters",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.12.21",
+    "titleSlug": "remove-duplicate-letters",
+    "lastSubmittedAt": "2026-12-21T21:17:22+00:00",
+    "numSubmitted": 1,
+    "questionStatus": "SOLVED",
+    "lastResult": "AC",
+    "topicTags": [
+      "String",
+      "Stack",
+      "Greedy",
+      "Monotonic Stack"
+    ],
+    "language": "Java",
+    "rating": 2000,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 209,
+    "title": "Minimum Size Subarray Sum",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.12.21",
+    "titleSlug": "minimum-size-subarray-sum",
+    "lastSubmittedAt": "2026-12-21T20:50:31+00:00",
+    "numSubmitted": 3,
+    "questionStatus": "SOLVED",
+    "lastResult": "AC",
+    "topicTags": [
+      "Array",
+      "Binary Search",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "language": "Java",
+    "rating": 1450,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 1472,
+    "title": "Design Browser History",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.11.30",
+    "language": "Java",
+    "rating": 1454,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 5,
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.11.21",
+    "language": "Java",
+    "rating": 1700,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 2043,
+    "title": "Simple Bank System",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.11.21",
+    "language": "Java",
+    "rating": 1356,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 1603,
+    "title": "Design Parking System",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.11.21",
+    "language": "Java",
+    "rating": 1324,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 933,
+    "title": "Number of Recent Calls",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.11.21",
+    "language": "Java",
+    "rating": 1338,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 387,
+    "title": "First Unique Character in a String",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.11.18",
+    "language": "Java",
+    "rating": 1150,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 535,
+    "title": "Encode and Decode TinyURL",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.11.17",
+    "language": "Java",
+    "rating": 1350,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 904,
+    "title": "Fruit Into Baskets",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.11.11",
+    "language": "Java",
+    "rating": 1516,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 203,
+    "title": "Remove Linked List Elements",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.11.11",
+    "language": "Java",
+    "rating": 1180,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 237,
+    "title": "Delete Node in a Linked List",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.10.21",
+    "language": "Java",
+    "rating": 1000,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 80,
+    "title": "Remove Duplicates from Sorted Array II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.10.21",
+    "language": "Java",
+    "rating": 1400,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 92,
+    "title": "Reverse Linked List II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.10.21",
+    "language": "Java",
+    "rating": 1650,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 2583,
+    "title": "Kth Largest Sum in a Binary Tree",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.10.15",
+    "language": "Java",
+    "rating": 1374,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 1161,
+    "title": "Maximum Level Sum of a Binary Tree",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.10.15",
+    "language": "Java",
+    "rating": 1250,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 3,
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.10.14",
+    "language": "Java",
+    "rating": 1500,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 42,
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "status": "Accepted",
+    "date": "2026.08.23",
+    "language": "Java",
+    "rating": 1950,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 429,
+    "title": "N-ary Tree Level Order Traversal",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.08.20",
+    "language": "Java",
+    "rating": 1305,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 107,
+    "title": "Binary Tree Level Order Traversal II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.08.20",
+    "language": "Java",
+    "rating": 1320,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 113,
+    "title": "Path Sum II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.08.11",
+    "language": "Java",
+    "rating": 1450,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 112,
+    "title": "Path Sum",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.08.11",
+    "language": "Java",
+    "rating": 1180,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 111,
+    "title": "Minimum Depth of Binary Tree",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.08.06",
+    "language": "Java",
+    "rating": 1200,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 1922,
+    "title": "Count Good Numbers",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.07.27",
+    "language": "Java",
+    "rating": 1675,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 2124,
+    "title": "Check if All A's Appears Before All B's",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.05.16",
+    "language": "Java",
+    "rating": 1202,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 2615,
+    "title": "Sum of Distances",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.05.16",
+    "language": "Java",
+    "rating": 1793,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 231,
+    "title": "Power of Two",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.04.29",
+    "language": "Java",
+    "rating": 1150,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 402,
+    "title": "Remove K Digits",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.04.29",
+    "language": "Java",
+    "rating": 1800,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 852,
+    "title": "Peak Index in a Mountain Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.04.25",
+    "language": "Java",
+    "rating": 1182,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 896,
+    "title": "Monotonic Array",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.04.25",
+    "language": "Java",
+    "rating": 1259,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 162,
+    "title": "Find Peak Element",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.04.25",
+    "language": "Java",
+    "rating": 1650,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 2951,
+    "title": "Find the Peaks",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.04.22",
+    "language": "Java",
+    "rating": 1189,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 204,
+    "title": "Count Primes",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.04.22",
+    "language": "Java",
+    "rating": 1500,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 263,
+    "title": "Ugly Number",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.04.15",
+    "language": "Java",
+    "rating": 1150,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 494,
+    "title": "Target Sum",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.04.13",
+    "language": "Java",
+    "rating": 1750,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 518,
+    "title": "Coin Change II",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.04.13",
+    "language": "Java",
+    "rating": 1700,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 17,
+    "title": "Letter Combinations of a Phone Number",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.04.04",
+    "language": "Java",
+    "rating": 1400,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 394,
+    "title": "Decode String",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.02.28",
+    "language": "Java",
+    "rating": 1550,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 155,
+    "title": "Min Stack",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.02.18",
+    "language": "Java",
+    "rating": 1350,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 560,
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2026.02.05",
+    "language": "Java",
+    "rating": 1650,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 746,
+    "title": "Min Cost Climbing Stairs",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.01.14",
+    "language": "Java",
+    "rating": 1358,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 961,
+    "title": "N-Repeated Element in Size 2N Array",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2026.01.06",
+    "language": "Java",
+    "rating": 1162,
+    "rating_source": "zerotrac"
+  },
+  {
+    "problem_id": 83,
+    "title": "Remove Duplicates from Sorted List",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2025.12.20",
+    "language": "Java",
+    "rating": 1100,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 617,
+    "title": "Merge Two Binary Trees",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2025.12.16",
+    "language": "Java",
+    "rating": 1200,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 127,
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "status": "Accepted",
+    "date": "2025.12.15",
+    "language": "Java",
+    "rating": 2000,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 73,
+    "title": "Set Matrix Zeroes",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2025.12.10",
+    "language": "Java",
+    "rating": 1500,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 547,
+    "title": "Number of Provinces",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2025.12.10",
+    "language": "Java",
+    "rating": 1450,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 176,
+    "title": "Second Highest Salary",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2025.11.12",
+    "language": "SQL",
+    "rating": 1300,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 2667,
+    "title": "Create Hello World Function",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2025.11.11",
+    "language": "Java",
+    "rating": 1000,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 349,
+    "title": "Intersection of Two Arrays",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2025.11.05",
+    "language": "Java",
+    "rating": 1150,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 61,
+    "title": "Rotate List",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2025.11.05",
+    "language": "Java",
+    "rating": 1450,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 189,
+    "title": "Rotate Array",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2025.11.03",
+    "language": "Java",
+    "rating": 1400,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 31,
+    "title": "Next Permutation",
+    "difficulty": "Medium",
+    "status": "Accepted",
+    "date": "2025.11.03",
+    "language": "Java",
+    "rating": 1750,
+    "rating_source": "estimated"
+  },
+  {
     "problem_id": 860,
     "title": "Lemonade Change",
     "difficulty": "Easy",
@@ -7,7 +720,9 @@
     "language": "Java",
     "runtime": "2 ms",
     "memory": "55.8 MB",
-    "date": "2025.09.15"
+    "date": "2025.09.15",
+    "rating": 1286,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 455,
@@ -17,7 +732,9 @@
     "language": "Java",
     "runtime": "10 ms",
     "memory": "48.9 MB",
-    "date": "2025.09.13"
+    "date": "2025.09.13",
+    "rating": 1200,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 1614,
@@ -27,7 +744,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "41.4 MB",
-    "date": "2025.09.12"
+    "date": "2025.09.12",
+    "rating": 1323,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 1781,
@@ -37,7 +756,9 @@
     "language": "Java",
     "runtime": "56 ms",
     "memory": "42.7 MB",
-    "date": "2025.09.12"
+    "date": "2025.09.12",
+    "rating": 1715,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 796,
@@ -47,7 +768,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.3 MB",
-    "date": "2025.08.16"
+    "date": "2025.08.16",
+    "rating": 1167,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 8,
@@ -57,7 +780,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "42.4 MB",
-    "date": "2025.08.18"
+    "date": "2025.08.18",
+    "rating": 1500,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 242,
@@ -67,7 +792,9 @@
     "language": "Java",
     "runtime": "12 ms",
     "memory": "44.6 MB",
-    "date": "2025.08.10"
+    "date": "2025.08.10",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 205,
@@ -77,7 +804,9 @@
     "language": "Java",
     "runtime": "9 ms",
     "memory": "41.9 MB",
-    "date": "2025.08.10"
+    "date": "2025.08.10",
+    "rating": 1250,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 14,
@@ -87,7 +816,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "41.7 MB",
-    "date": "2025.08.10"
+    "date": "2025.08.10",
+    "rating": 1150,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 1903,
@@ -97,7 +828,9 @@
     "language": "Java",
     "runtime": "7 ms",
     "memory": "45.7 MB",
-    "date": "2025.06.10"
+    "date": "2025.06.10",
+    "rating": 1249,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 151,
@@ -107,7 +840,9 @@
     "language": "Java",
     "runtime": "9 ms",
     "memory": "42.7 MB",
-    "date": "2025.08.07"
+    "date": "2025.08.07",
+    "rating": 1300,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 1021,
@@ -117,7 +852,9 @@
     "language": "Java",
     "runtime": "14 ms",
     "memory": "45.2 MB",
-    "date": "2025.08.06"
+    "date": "2025.08.06",
+    "rating": 1311,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 344,
@@ -127,7 +864,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "49.4 MB",
-    "date": "2025.07.15"
+    "date": "2025.07.15",
+    "rating": 1000,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 485,
@@ -137,7 +876,9 @@
     "language": "Java",
     "runtime": "2 ms",
     "memory": "50.3 MB",
-    "date": "2025.07.15"
+    "date": "2025.07.15",
+    "rating": 1050,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 875,
@@ -147,7 +888,9 @@
     "language": "Java",
     "runtime": "21 ms",
     "memory": "44.9 MB",
-    "date": "2025.07.14"
+    "date": "2025.07.14",
+    "rating": 1766,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 1752,
@@ -157,7 +900,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.6 MB",
-    "date": "2025.07.11"
+    "date": "2025.07.11",
+    "rating": 1325,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 33,
@@ -167,7 +912,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.9 MB",
-    "date": "2024.10.04"
+    "date": "2024.10.04",
+    "rating": 1600,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 81,
@@ -177,7 +924,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "43.6 MB",
-    "date": "2024.10.01"
+    "date": "2024.10.01",
+    "rating": 1750,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 35,
@@ -187,7 +936,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "42.9 MB",
-    "date": "2025.07.08"
+    "date": "2025.07.08",
+    "rating": 1150,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 34,
@@ -197,7 +948,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "45.9 MB",
-    "date": "2025.07.08"
+    "date": "2025.07.08",
+    "rating": 1450,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 540,
@@ -207,7 +960,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "50.1 MB",
-    "date": "2025.07.08"
+    "date": "2025.07.08",
+    "rating": 1550,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 410,
@@ -217,7 +972,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.1 MB",
-    "date": "2025.07.08"
+    "date": "2025.07.08",
+    "rating": 2000,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 153,
@@ -227,7 +984,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.7 MB",
-    "date": "2024.04.09"
+    "date": "2024.04.09",
+    "rating": 1450,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 69,
@@ -237,7 +996,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "41.2 MB",
-    "date": "2025.07.08"
+    "date": "2025.07.08",
+    "rating": 1200,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 704,
@@ -247,7 +1008,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "45.7 MB",
-    "date": "2025.07.03"
+    "date": "2025.07.03",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 1,
@@ -257,7 +1020,9 @@
     "language": "Java",
     "runtime": "15 ms",
     "memory": "45 MB",
-    "date": "2024.08.27"
+    "date": "2024.08.27",
+    "rating": 1050,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 108,
@@ -267,7 +1032,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "43.5 MB",
-    "date": "2025.04.23"
+    "date": "2025.04.23",
+    "rating": 1300,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 98,
@@ -277,7 +1044,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "43.2 MB",
-    "date": "2024.08.27"
+    "date": "2024.08.27",
+    "rating": 1500,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 103,
@@ -287,7 +1056,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "42.3 MB",
-    "date": "2025.04.14"
+    "date": "2025.04.14",
+    "rating": 1400,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 513,
@@ -297,7 +1068,9 @@
     "language": "Java",
     "runtime": "4 ms",
     "memory": "44.5 MB",
-    "date": "2025.04.14"
+    "date": "2025.04.14",
+    "rating": 1300,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 199,
@@ -307,7 +1080,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "42.2 MB",
-    "date": "2025.04.14"
+    "date": "2025.04.14",
+    "rating": 1350,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 21,
@@ -317,7 +1092,9 @@
     "language": "Java",
     "runtime": "2 ms",
     "memory": "42.8 MB",
-    "date": "2025.03.19"
+    "date": "2025.03.19",
+    "rating": 1200,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 101,
@@ -327,7 +1104,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.5 MB",
-    "date": "2025.03.18"
+    "date": "2025.03.18",
+    "rating": 1200,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 965,
@@ -337,7 +1116,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.1 MB",
-    "date": "2025.03.18"
+    "date": "2025.03.18",
+    "rating": 1178,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 226,
@@ -347,7 +1128,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "40.8 MB",
-    "date": "2025.03.18"
+    "date": "2025.03.18",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 100,
@@ -357,7 +1140,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "40.6 MB",
-    "date": "2024.09.24"
+    "date": "2024.09.24",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 110,
@@ -367,7 +1152,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "44.4 MB",
-    "date": "2025.03.16"
+    "date": "2025.03.16",
+    "rating": 1300,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 94,
@@ -377,7 +1164,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.9 MB",
-    "date": "2024.08.20"
+    "date": "2024.08.20",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 234,
@@ -387,7 +1176,9 @@
     "language": "Java",
     "runtime": "4 ms",
     "memory": "68.6 MB",
-    "date": "2025.01.23"
+    "date": "2025.01.23",
+    "rating": 1350,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 206,
@@ -397,7 +1188,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "42.6 MB",
-    "date": "2024.08.04"
+    "date": "2024.08.04",
+    "rating": 1200,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 141,
@@ -407,7 +1200,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "44.5 MB",
-    "date": "2025.01.22"
+    "date": "2025.01.22",
+    "rating": 1200,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 20,
@@ -417,7 +1212,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "41.4 MB",
-    "date": "2024.03.30"
+    "date": "2024.03.30",
+    "rating": 1200,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 102,
@@ -427,7 +1224,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "44.7 MB",
-    "date": "2024.08.27"
+    "date": "2024.08.27",
+    "rating": 1300,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 75,
@@ -437,7 +1236,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.5 MB",
-    "date": "2024.03.29"
+    "date": "2024.03.29",
+    "rating": 1450,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 236,
@@ -447,7 +1248,9 @@
     "language": "Java",
     "runtime": "7 ms",
     "memory": "44.3 MB",
-    "date": "2024.10.05"
+    "date": "2024.10.05",
+    "rating": 1650,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 448,
@@ -457,7 +1260,9 @@
     "language": "Java",
     "runtime": "17 ms",
     "memory": "55.2 MB",
-    "date": "2024.10.01"
+    "date": "2024.10.01",
+    "rating": 1250,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 3159,
@@ -467,7 +1272,9 @@
     "language": "Java",
     "runtime": "5 ms",
     "memory": "64.3 MB",
-    "date": "2024.09.30"
+    "date": "2024.09.30",
+    "rating": 1263,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 951,
@@ -477,7 +1284,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.4 MB",
-    "date": "2024.09.27"
+    "date": "2024.09.27",
+    "rating": 1477,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 1480,
@@ -487,7 +1296,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "42.7 MB",
-    "date": "2024.09.25"
+    "date": "2024.09.25",
+    "rating": 1105,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 96,
@@ -497,7 +1308,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.6 MB",
-    "date": "2024.09.24"
+    "date": "2024.09.24",
+    "rating": 1650,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 109,
@@ -507,7 +1320,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "44.9 MB",
-    "date": "2024.09.24"
+    "date": "2024.09.24",
+    "rating": 1550,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 114,
@@ -517,7 +1332,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.8 MB",
-    "date": "2024.09.24"
+    "date": "2024.09.24",
+    "rating": 1600,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 202,
@@ -527,7 +1344,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "40.7 MB",
-    "date": "2024.09.24"
+    "date": "2024.09.24",
+    "rating": 1250,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 1143,
@@ -537,7 +1356,9 @@
     "language": "Java",
     "runtime": "37 ms",
     "memory": "63.2 MB",
-    "date": "2024.09.23"
+    "date": "2024.09.23",
+    "rating": 1491,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 322,
@@ -547,7 +1368,9 @@
     "language": "Java",
     "runtime": "40 ms",
     "memory": "46.7 MB",
-    "date": "2024.09.23"
+    "date": "2024.09.23",
+    "rating": 1650,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 198,
@@ -557,7 +1380,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "40.9 MB",
-    "date": "2024.09.23"
+    "date": "2024.09.23",
+    "rating": 1500,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 442,
@@ -567,7 +1392,9 @@
     "language": "Java",
     "runtime": "35 ms",
     "memory": "56.4 MB",
-    "date": "2024.09.22"
+    "date": "2024.09.22",
+    "rating": 1450,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 121,
@@ -577,7 +1404,9 @@
     "language": "Java",
     "runtime": "5 ms",
     "memory": "57.4 MB",
-    "date": "2024.09.21"
+    "date": "2024.09.21",
+    "rating": 1200,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 451,
@@ -587,7 +1416,9 @@
     "language": "Java",
     "runtime": "16 ms",
     "memory": "45.3 MB",
-    "date": "2024.09.20"
+    "date": "2024.09.20",
+    "rating": 1350,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 378,
@@ -597,7 +1428,9 @@
     "language": "Java",
     "runtime": "21 ms",
     "memory": "48.1 MB",
-    "date": "2024.09.19"
+    "date": "2024.09.19",
+    "rating": 1850,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 70,
@@ -607,7 +1440,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "40.4 MB",
-    "date": "2024.09.19"
+    "date": "2024.09.19",
+    "rating": 1150,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 509,
@@ -617,7 +1452,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "40.1 MB",
-    "date": "2024.09.18"
+    "date": "2024.09.18",
+    "rating": 1000,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 409,
@@ -627,7 +1464,9 @@
     "language": "Java",
     "runtime": "7 ms",
     "memory": "42.7 MB",
-    "date": "2024.09.18"
+    "date": "2024.09.18",
+    "rating": 1200,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 50,
@@ -637,7 +1476,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "42.5 MB",
-    "date": "2024.09.08"
+    "date": "2024.09.08",
+    "rating": 1600,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 412,
@@ -647,7 +1488,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "45 MB",
-    "date": "2024.09.17"
+    "date": "2024.09.17",
+    "rating": 1000,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 2149,
@@ -657,7 +1500,9 @@
     "language": "Java",
     "runtime": "2422 ms",
     "memory": "78.4 MB",
-    "date": "2024.09.17"
+    "date": "2024.09.17",
+    "rating": 1236,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 922,
@@ -667,7 +1512,9 @@
     "language": "Java",
     "runtime": "7 ms",
     "memory": "47.2 MB",
-    "date": "2024.09.17"
+    "date": "2024.09.17",
+    "rating": 1174,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 905,
@@ -677,7 +1524,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "46.2 MB",
-    "date": "2024.09.17"
+    "date": "2024.09.17",
+    "rating": 1178,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 9,
@@ -687,7 +1536,9 @@
     "language": "Java",
     "runtime": "36 ms",
     "memory": "44.5 MB",
-    "date": "2024.09.16"
+    "date": "2024.09.16",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 66,
@@ -697,7 +1548,9 @@
     "language": "Java",
     "runtime": "2 ms",
     "memory": "41.8 MB",
-    "date": "2024.09.15"
+    "date": "2024.09.15",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 136,
@@ -707,7 +1560,9 @@
     "language": "Java",
     "runtime": "13 ms",
     "memory": "44.5 MB",
-    "date": "2024.09.15"
+    "date": "2024.09.15",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 22,
@@ -717,7 +1572,9 @@
     "language": "Java",
     "runtime": "2 ms",
     "memory": "43.5 MB",
-    "date": "2024.09.15"
+    "date": "2024.09.15",
+    "rating": 1500,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 216,
@@ -727,7 +1584,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "40.9 MB",
-    "date": "2024.09.15"
+    "date": "2024.09.15",
+    "rating": 1450,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 40,
@@ -737,7 +1596,9 @@
     "language": "Java",
     "runtime": "4 ms",
     "memory": "43.5 MB",
-    "date": "2024.09.09"
+    "date": "2024.09.09",
+    "rating": 1600,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 39,
@@ -747,7 +1608,9 @@
     "language": "Java",
     "runtime": "8 ms",
     "memory": "44.8 MB",
-    "date": "2024.09.15"
+    "date": "2024.09.15",
+    "rating": 1500,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 90,
@@ -757,7 +1620,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "43.5 MB",
-    "date": "2024.09.14"
+    "date": "2024.09.14",
+    "rating": 1500,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 47,
@@ -767,7 +1632,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "44.7 MB",
-    "date": "2024.09.14"
+    "date": "2024.09.14",
+    "rating": 1550,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 46,
@@ -777,7 +1644,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "44.2 MB",
-    "date": "2024.09.14"
+    "date": "2024.09.14",
+    "rating": 1400,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 912,
@@ -787,7 +1656,9 @@
     "language": "Java",
     "runtime": "18 ms",
     "memory": "55.5 MB",
-    "date": "2024.09.08"
+    "date": "2024.09.08",
+    "rating": 1500,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 78,
@@ -797,7 +1668,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "42.4 MB",
-    "date": "2024.09.09"
+    "date": "2024.09.09",
+    "rating": 1350,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 260,
@@ -807,7 +1680,9 @@
     "language": "Java",
     "runtime": "7 ms",
     "memory": "45.9 MB",
-    "date": "2024.09.08"
+    "date": "2024.09.08",
+    "rating": 1650,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 268,
@@ -817,7 +1692,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "45.7 MB",
-    "date": "2024.09.08"
+    "date": "2024.09.08",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 137,
@@ -827,7 +1704,9 @@
     "language": "Java",
     "runtime": "4 ms",
     "memory": "44.9 MB",
-    "date": "2024.08.18"
+    "date": "2024.08.18",
+    "rating": 1800,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 1464,
@@ -837,7 +1716,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "42.6 MB",
-    "date": "2024.09.08"
+    "date": "2024.09.08",
+    "rating": 1121,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 1985,
@@ -847,7 +1728,9 @@
     "language": "Java",
     "runtime": "92 ms",
     "memory": "55.2 MB",
-    "date": "2024.09.08"
+    "date": "2024.09.08",
+    "rating": 1414,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 670,
@@ -857,7 +1740,9 @@
     "language": "Java",
     "runtime": "9 ms",
     "memory": "41.3 MB",
-    "date": "2024.09.07"
+    "date": "2024.09.07",
+    "rating": 1550,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 371,
@@ -867,7 +1752,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "40.3 MB",
-    "date": "2024.09.07"
+    "date": "2024.09.07",
+    "rating": 1650,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 7,
@@ -877,7 +1764,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "41 MB",
-    "date": "2024.09.07"
+    "date": "2024.09.07",
+    "rating": 1450,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 148,
@@ -887,7 +1776,9 @@
     "language": "Java",
     "runtime": "41 ms",
     "memory": "55.6 MB",
-    "date": "2024.09.07"
+    "date": "2024.09.07",
+    "rating": 1700,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 29,
@@ -897,7 +1788,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "40.6 MB",
-    "date": "2024.09.07"
+    "date": "2024.09.07",
+    "rating": 1850,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 347,
@@ -907,7 +1800,9 @@
     "language": "Java",
     "runtime": "20 ms",
     "memory": "48.6 MB",
-    "date": "2024.09.06"
+    "date": "2024.09.06",
+    "rating": 1400,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 55,
@@ -917,7 +1812,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "46.1 MB",
-    "date": "2024.09.06"
+    "date": "2024.09.06",
+    "rating": 1550,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 287,
@@ -927,7 +1824,9 @@
     "language": "Java",
     "runtime": "29 ms",
     "memory": "61.3 MB",
-    "date": "2024.09.06"
+    "date": "2024.09.06",
+    "rating": 1850,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 239,
@@ -937,7 +1836,9 @@
     "language": "Java",
     "runtime": "36 ms",
     "memory": "59.9 MB",
-    "date": "2024.09.06"
+    "date": "2024.09.06",
+    "rating": 1883,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 128,
@@ -947,7 +1848,9 @@
     "language": "Java",
     "runtime": "24 ms",
     "memory": "55.3 MB",
-    "date": "2024.09.05"
+    "date": "2024.09.05",
+    "rating": 1600,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 11,
@@ -957,7 +1860,9 @@
     "language": "Java",
     "runtime": "5 ms",
     "memory": "58.4 MB",
-    "date": "2024.09.05"
+    "date": "2024.09.05",
+    "rating": 1600,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 2,
@@ -967,7 +1872,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "44.2 MB",
-    "date": "2024.08.15"
+    "date": "2024.08.15",
+    "rating": 1547,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 328,
@@ -977,7 +1884,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "44.2 MB",
-    "date": "2024.09.05"
+    "date": "2024.09.05",
+    "rating": 1350,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 229,
@@ -987,7 +1896,9 @@
     "language": "Java",
     "runtime": "8 ms",
     "memory": "47.9 MB",
-    "date": "2024.08.23"
+    "date": "2024.08.23",
+    "rating": 1600,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 169,
@@ -997,7 +1908,9 @@
     "language": "Java",
     "runtime": "3 ms",
     "memory": "53.2 MB",
-    "date": "2024.03.31"
+    "date": "2024.03.31",
+    "rating": 1250,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 53,
@@ -1007,7 +1920,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "57.1 MB",
-    "date": "2024.09.02"
+    "date": "2024.09.02",
+    "rating": 1500,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 739,
@@ -1017,7 +1932,9 @@
     "language": "Java",
     "runtime": "77 ms",
     "memory": "60 MB",
-    "date": "2024.08.31"
+    "date": "2024.08.31",
+    "rating": 1550,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 219,
@@ -1027,7 +1944,9 @@
     "language": "Java",
     "runtime": "17 ms",
     "memory": "57.9 MB",
-    "date": "2024.08.30"
+    "date": "2024.08.30",
+    "rating": 1200,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 1004,
@@ -1037,7 +1956,9 @@
     "language": "Java",
     "runtime": "10 ms",
     "memory": "46.5 MB",
-    "date": "2024.08.14"
+    "date": "2024.08.14",
+    "rating": 1656,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 217,
@@ -1047,7 +1968,9 @@
     "language": "Java",
     "runtime": "18 ms",
     "memory": "55.1 MB",
-    "date": "2024.03.31"
+    "date": "2024.03.31",
+    "rating": 1050,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 238,
@@ -1057,7 +1980,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "55.9 MB",
-    "date": "2024.08.29"
+    "date": "2024.08.29",
+    "rating": 1500,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 122,
@@ -1067,7 +1992,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "45.6 MB",
-    "date": "2024.08.28"
+    "date": "2024.08.28",
+    "rating": 1350,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 450,
@@ -1077,7 +2004,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "46.1 MB",
-    "date": "2024.08.27"
+    "date": "2024.08.27",
+    "rating": 1650,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 700,
@@ -1087,7 +2016,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "44.8 MB",
-    "date": "2024.08.27"
+    "date": "2024.08.27",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 701,
@@ -1097,7 +2028,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "44.7 MB",
-    "date": "2024.08.27"
+    "date": "2024.08.27",
+    "rating": 1250,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 295,
@@ -1107,7 +2040,9 @@
     "language": "Java",
     "runtime": "108 ms",
     "memory": "63.9 MB",
-    "date": "2024.08.26"
+    "date": "2024.08.26",
+    "rating": 1900,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 215,
@@ -1117,7 +2052,9 @@
     "language": "Java",
     "runtime": "61 ms",
     "memory": "61.8 MB",
-    "date": "2024.08.26"
+    "date": "2024.08.26",
+    "rating": 1500,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 41,
@@ -1127,7 +2064,9 @@
     "language": "Java",
     "runtime": "20 ms",
     "memory": "57.3 MB",
-    "date": "2024.08.25"
+    "date": "2024.08.25",
+    "rating": 2050,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 456,
@@ -1137,7 +2076,9 @@
     "language": "Java",
     "runtime": "39 ms",
     "memory": "76.1 MB",
-    "date": "2024.08.23"
+    "date": "2024.08.23",
+    "rating": 1950,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 160,
@@ -1147,7 +2088,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "48.6 MB",
-    "date": "2024.08.14"
+    "date": "2024.08.14",
+    "rating": 1350,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 543,
@@ -1157,7 +2100,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "44.9 MB",
-    "date": "2024.08.20"
+    "date": "2024.08.20",
+    "rating": 1300,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 104,
@@ -1167,7 +2112,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "43 MB",
-    "date": "2024.08.20"
+    "date": "2024.08.20",
+    "rating": 1050,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 222,
@@ -1177,7 +2124,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "47.3 MB",
-    "date": "2024.08.20"
+    "date": "2024.08.20",
+    "rating": 1350,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 145,
@@ -1187,7 +2136,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.7 MB",
-    "date": "2024.08.20"
+    "date": "2024.08.20",
+    "rating": 1150,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 144,
@@ -1197,7 +2148,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.5 MB",
-    "date": "2024.08.20"
+    "date": "2024.08.20",
+    "rating": 1100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 283,
@@ -1207,7 +2160,9 @@
     "language": "Java",
     "runtime": "6 ms",
     "memory": "46.4 MB",
-    "date": "2024.08.19"
+    "date": "2024.08.19",
+    "rating": 1150,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 15,
@@ -1217,7 +2172,9 @@
     "language": "Java",
     "runtime": "32 ms",
     "memory": "51.3 MB",
-    "date": "2024.08.15"
+    "date": "2024.08.15",
+    "rating": 1700,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 2095,
@@ -1227,7 +2184,9 @@
     "language": "Java",
     "runtime": "3 ms",
     "memory": "64.7 MB",
-    "date": "2024.08.15"
+    "date": "2024.08.15",
+    "rating": 1324,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 2390,
@@ -1237,7 +2196,9 @@
     "language": "Java",
     "runtime": "545 ms",
     "memory": "50.5 MB",
-    "date": "2024.08.13"
+    "date": "2024.08.13",
+    "rating": 1348,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 224,
@@ -1247,7 +2208,9 @@
     "language": "Java",
     "runtime": "7 ms",
     "memory": "43.6 MB",
-    "date": "2024.08.11"
+    "date": "2024.08.11",
+    "rating": 2100,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 735,
@@ -1257,7 +2220,9 @@
     "language": "Java",
     "runtime": "4 ms",
     "memory": "45.8 MB",
-    "date": "2024.08.11"
+    "date": "2024.08.11",
+    "rating": 1550,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 503,
@@ -1267,7 +2232,9 @@
     "language": "Java",
     "runtime": "15 ms",
     "memory": "45.8 MB",
-    "date": "2024.08.07"
+    "date": "2024.08.07",
+    "rating": 1550,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 142,
@@ -1277,7 +2244,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "44.7 MB",
-    "date": "2024.08.05"
+    "date": "2024.08.05",
+    "rating": 1550,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 19,
@@ -1287,7 +2256,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.5 MB",
-    "date": "2024.08.05"
+    "date": "2024.08.05",
+    "rating": 1400,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 605,
@@ -1297,7 +2268,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "45.5 MB",
-    "date": "2024.05.18"
+    "date": "2024.05.18",
+    "rating": 1300,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 1662,
@@ -1307,7 +2280,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.3 MB",
-    "date": "2024.04.16"
+    "date": "2024.04.16",
+    "rating": 1217,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 918,
@@ -1317,7 +2292,9 @@
     "language": "Java",
     "runtime": "3 ms",
     "memory": "49.8 MB",
-    "date": "2024.04.11"
+    "date": "2024.04.11",
+    "rating": 1777,
+    "rating_source": "zerotrac"
   },
   {
     "problem_id": 58,
@@ -1327,7 +2304,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.6 MB",
-    "date": "2024.03.30"
+    "date": "2024.03.30",
+    "rating": 1050,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 392,
@@ -1337,7 +2316,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "41.1 MB",
-    "date": "2024.03.30"
+    "date": "2024.03.30",
+    "rating": 1150,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 167,
@@ -1347,7 +2328,9 @@
     "language": "Java",
     "runtime": "1 ms",
     "memory": "46.5 MB",
-    "date": "2024.03.30"
+    "date": "2024.03.30",
+    "rating": 1250,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 88,
@@ -1357,7 +2340,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "41.8 MB",
-    "date": "2024.03.30"
+    "date": "2024.03.30",
+    "rating": 1250,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 125,
@@ -1367,7 +2352,9 @@
     "language": "Java",
     "runtime": "2 ms",
     "memory": "42.8 MB",
-    "date": "2024.03.30"
+    "date": "2024.03.30",
+    "rating": 1150,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 26,
@@ -1377,7 +2364,9 @@
     "language": "Java",
     "runtime": "0 ms",
     "memory": "44.9 MB",
-    "date": "2024.03.29"
+    "date": "2024.03.29",
+    "rating": 1150,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 300,
@@ -1387,7 +2376,9 @@
     "language": "Java",
     "runtime": "6 ms",
     "memory": "43.8 MB",
-    "date": "2024.03.29"
+    "date": "2024.03.29",
+    "rating": 1800,
+    "rating_source": "estimated"
   },
   {
     "problem_id": 680,
@@ -1397,6 +2388,18 @@
     "language": "Java",
     "runtime": "4 ms",
     "memory": "45.3 MB",
-    "date": "2024.03.29"
+    "date": "2024.03.29",
+    "rating": 1350,
+    "rating_source": "estimated"
+  },
+  {
+    "problem_id": 2529,
+    "title": "Maximum Count of Positive Integer and Negative Integer",
+    "difficulty": "Easy",
+    "status": "Accepted",
+    "date": "2024.03.31",
+    "language": "Java",
+    "rating": 1196,
+    "rating_source": "zerotrac"
   }
 ]

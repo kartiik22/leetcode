@@ -1,11 +1,15 @@
 import { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, ChevronUp, BarChart3, PieChart } from 'lucide-react'
+import { ChevronDown, ChevronUp, BarChart3, PieChart, Search, ArrowLeft } from 'lucide-react'
 import { categorizeQuestions, topicMetadata } from '../utils/categorizeQuestions'
 import { Doughnut, Bar } from 'react-chartjs-2'
 
 export default function TopicsView({ questions }) {
   const [expandedTopics, setExpandedTopics] = useState({})
+  const [selectedTopic, setSelectedTopic] = useState(null)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [topicSearch, setTopicSearch] = useState('')
+  const [topicDiff, setTopicDiff] = useState('All')
   const [viewMode, setViewMode] = useState('grid') // 'grid' or 'list'
 
   const categorized = useMemo(() => categorizeQuestions(questions), [questions])
@@ -13,11 +17,119 @@ export default function TopicsView({ questions }) {
   // Sort topics by total questions
   const sortedTopics = Object.entries(categorized).sort((a, b) => b[1].total - a[1].total)
 
+  const filteredTopics = useMemo(() => {
+    if (!searchTerm.trim()) return sortedTopics
+    const q = searchTerm.toLowerCase()
+    return sortedTopics.filter(([topic, data]) =>
+      topic.toLowerCase().includes(q) ||
+      data.questions.some(prob =>
+        prob.title.toLowerCase().includes(q) || prob.problem_id.toString().includes(q)
+      )
+    )
+  }, [sortedTopics, searchTerm])
+
   const toggleTopic = (topic) => {
-    setExpandedTopics(prev => ({
-      ...prev,
-      [topic]: !prev[topic]
-    }))
+    setSelectedTopic(topic)
+    setTopicSearch('')
+    setTopicDiff('All')
+  }
+
+  // Dedicated Topic Detail Page
+  if (selectedTopic && categorized[selectedTopic]) {
+    const data = categorized[selectedTopic]
+    const metadata = topicMetadata[selectedTopic] || topicMetadata['Other']
+    const detailQuestions = data.questions
+      .filter(q => topicDiff === 'All' || q.difficulty === topicDiff)
+      .filter(q =>
+        !topicSearch.trim() ||
+        q.title.toLowerCase().includes(topicSearch.toLowerCase()) ||
+        q.problem_id.toString().includes(topicSearch)
+      )
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+
+    return (
+      <div className="space-y-6">
+        <button
+          onClick={() => setSelectedTopic(null)}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-white/10 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-white/20 transition-all"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Topics
+        </button>
+
+        <div className={`bg-gradient-to-br ${metadata.color} rounded-xl p-8 shadow-xl text-white`}>
+          <div className="flex items-center gap-4 mb-4">
+            <span className="text-5xl">{metadata.icon}</span>
+            <div>
+              <h2 className="text-3xl font-bold">{selectedTopic}</h2>
+              <p className="text-white/90">{data.total} problems solved</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-4 mt-4">
+            <div className="bg-white/20 rounded-lg p-3">
+              <p className="text-xs text-white/80">Easy</p>
+              <p className="text-2xl font-bold">{data.easy}</p>
+            </div>
+            <div className="bg-white/20 rounded-lg p-3">
+              <p className="text-xs text-white/80">Medium</p>
+              <p className="text-2xl font-bold">{data.medium}</p>
+            </div>
+            <div className="bg-white/20 rounded-lg p-3">
+              <p className="text-xs text-white/80">Hard</p>
+              <p className="text-2xl font-bold">{data.hard}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-gray-300 dark:border-white/20 flex flex-col md:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
+            <input
+              type="text"
+              placeholder={`Search inside ${selectedTopic}...`}
+              value={topicSearch}
+              onChange={(e) => setTopicSearch(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-lg text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
+          <select
+            value={topicDiff}
+            onChange={(e) => setTopicDiff(e.target.value)}
+            className="px-4 py-2.5 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-lg text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+          >
+            <option value="All" className="bg-white dark:bg-gray-900">All Difficulties</option>
+            <option value="Easy" className="bg-white dark:bg-gray-900">Easy</option>
+            <option value="Medium" className="bg-white dark:bg-gray-900">Medium</option>
+            <option value="Hard" className="bg-white dark:bg-gray-900">Hard</option>
+          </select>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {detailQuestions.map(q => (
+            <div
+              key={q.problem_id}
+              className="bg-white dark:bg-white/10 rounded-xl p-4 border border-gray-300 dark:border-white/20 shadow"
+            >
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-purple-600 dark:text-purple-300 text-sm font-mono">#{q.problem_id}</span>
+                <span className={`px-2 py-0.5 rounded text-xs font-medium ${
+                  q.difficulty === 'Easy' ? 'bg-green-500/20 text-green-700 dark:text-green-300' :
+                  q.difficulty === 'Medium' ? 'bg-yellow-500/20 text-yellow-700 dark:text-yellow-300' :
+                  'bg-red-500/20 text-red-700 dark:text-red-300'
+                }`}>
+                  {q.difficulty}
+                </span>
+              </div>
+              <h3 className="text-gray-900 dark:text-white font-semibold mb-2">{q.title}</h3>
+              <div className="flex items-center justify-between text-xs text-gray-600 dark:text-purple-200">
+                <span>{q.language || 'Java'}</span>
+                <span>{(q.date || '').replace(/\./g, '-')}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
   }
 
   // Prepare data for overall topic distribution chart
@@ -138,9 +250,21 @@ export default function TopicsView({ questions }) {
         </div>
       </motion.div>
 
+      {/* Search Topics */}
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
+        <input
+          type="text"
+          placeholder="Search topics or problems..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="w-full pl-10 pr-4 py-3 bg-white dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+        />
+      </div>
+
       {/* Topics Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {sortedTopics.map(([topic, data], index) => {
+        {filteredTopics.map(([topic, data], index) => {
           const metadata = topicMetadata[topic] || topicMetadata['Other']
           const isExpanded = expandedTopics[topic]
           
