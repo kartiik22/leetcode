@@ -18,6 +18,7 @@ import {
   ArrowDown,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Clock,
   Zap,
   RotateCcw,
@@ -25,6 +26,7 @@ import {
 import { motion } from 'framer-motion'
 import { categorizeQuestions } from '../utils/categorizeQuestions'
 import pyqData from '../../pyq.json'
+import SearchableSelect from './SearchableSelect'
 
 const formatCompanyName = (slug) =>
   slug
@@ -291,7 +293,7 @@ export default function QuestionsList({ questions }) {
     <div className="space-y-6">
       {/* Toolbar & Filters */}
       <motion.div
-        className="bg-white/90 dark:bg-white/5 backdrop-blur-xl rounded-2xl p-5 border border-gray-200 dark:border-white/15 shadow-sm"
+        className="relative z-30 bg-white/90 dark:bg-white/5 backdrop-blur-xl rounded-2xl p-5 border border-gray-200 dark:border-white/15 shadow-sm"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
       >
@@ -309,52 +311,42 @@ export default function QuestionsList({ questions }) {
           </div>
 
           {/* Difficulty Column Filter */}
-          <div className="relative md:col-span-2">
-            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-            <select
+          <div className="md:col-span-2">
+            <SearchableSelect
+              icon={Filter}
+              placeholder="All Difficulties"
               value={table.getColumn('difficulty')?.getFilterValue() ?? ''}
-              onChange={(e) =>
-                table.getColumn('difficulty')?.setFilterValue(e.target.value || undefined)
-              }
-              className="w-full pl-9 pr-3 py-2.5 text-sm bg-gray-50 dark:bg-white/10 border border-gray-200 dark:border-white/15 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none cursor-pointer"
-            >
-              <option value="" className="bg-white dark:bg-gray-900">All Difficulties</option>
-              <option value="Easy" className="bg-white dark:bg-gray-900">Easy</option>
-              <option value="Medium" className="bg-white dark:bg-gray-900">Medium</option>
-              <option value="Hard" className="bg-white dark:bg-gray-900">Hard</option>
-            </select>
+              onChange={(val) => table.getColumn('difficulty')?.setFilterValue(val || undefined)}
+              options={[
+                { value: 'Easy', label: 'Easy' },
+                { value: 'Medium', label: 'Medium' },
+                { value: 'Hard', label: 'Hard' },
+              ]}
+            />
           </div>
 
           {/* Topic Column Filter */}
-          <div className="relative md:col-span-3">
-            <Tag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-            <select
+          <div className="md:col-span-3">
+            <SearchableSelect
+              icon={Tag}
+              placeholder="All Topics"
               value={table.getColumn('topic')?.getFilterValue() ?? ''}
-              onChange={(e) =>
-                table.getColumn('topic')?.setFilterValue(e.target.value || undefined)
-              }
-              className="w-full pl-9 pr-3 py-2.5 text-sm bg-gray-50 dark:bg-white/10 border border-gray-200 dark:border-white/15 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none cursor-pointer"
-            >
-              <option value="" className="bg-white dark:bg-gray-900">All Topics</option>
-              {topicNames.map(topic => (
-                <option key={topic} value={topic} className="bg-white dark:bg-gray-900">{topic}</option>
-              ))}
-            </select>
+              onChange={(val) => table.getColumn('topic')?.setFilterValue(val || undefined)}
+              options={topicNames.map(topic => ({ value: topic, label: topic }))}
+            />
           </div>
 
           {/* Rating Source Filter */}
           <div className="md:col-span-2">
-            <select
+            <SearchableSelect
+              placeholder="All Ratings"
               value={table.getColumn('rating_source')?.getFilterValue() ?? ''}
-              onChange={(e) =>
-                table.getColumn('rating_source')?.setFilterValue(e.target.value || undefined)
-              }
-              className="w-full px-3 py-2.5 text-sm bg-gray-50 dark:bg-white/10 border border-gray-200 dark:border-white/15 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none cursor-pointer"
-            >
-              <option value="" className="bg-white dark:bg-gray-900">All Ratings</option>
-              <option value="zerotrac" className="bg-white dark:bg-gray-900">Zerotrac Only</option>
-              <option value="estimated" className="bg-white dark:bg-gray-900">Estimated Only</option>
-            </select>
+              onChange={(val) => table.getColumn('rating_source')?.setFilterValue(val || undefined)}
+              options={[
+                { value: 'zerotrac', label: 'Zerotrac Only' },
+                { value: 'estimated', label: 'Estimated Only' },
+              ]}
+            />
           </div>
 
           {/* View Toggle */}
